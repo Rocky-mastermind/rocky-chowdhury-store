@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rocky Chowdhury: apps and games</title>
+<meta name="description" content="Discover, review and download apps and games.">
+<meta name="theme-color" content="#ff6fae">
+<link rel="icon" href="https://i.imgur.com/v5bWHvm.jpeg"><link rel="apple-touch-icon" href="https://i.imgur.com/v5bWHvm.jpeg"><meta property="og:title" content="Rocky Chowdhury"><meta property="og:image" content="https://i.imgur.com/v5bWHvm.jpeg">
+<style>
+:root{--bg:#ffe3f0;--card:#fff;--ink:#4a1330;--mute:#8f4f6d;--p:#c2185b;--on:#fff;--acc:#ff8fc2;--line:#ffc4de;--glass:rgba(255,228,241,.78)}
+.dark{--bg:#2a0d1d;--card:#43162f;--ink:#ffe6f1;--mute:#e3a8c3;--p:#ff85b8;--on:#3d0820;--line:#6b274b;--glass:rgba(67,22,47,.78);color-scheme:dark}
+html{background:var(--bg);min-height:100%}
+#pookie{position:fixed;inset:0;overflow:hidden;z-index:-1;pointer-events:none}
+#pookie span{position:absolute;bottom:-40px;opacity:.55;animation:fly linear infinite}
+@keyframes fly{to{transform:translateY(-115vh) rotate(360deg)}}
+.logo{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid var(--acc)}
+.brand{display:flex;align-items:center;gap:8px;font:700 19px cursive;color:var(--p)}
+#menu{margin:0 auto 0 0;height:100dvh;max-height:100dvh;width:min(82vw,320px);border-radius:0 24px 24px 0;text-align:center}
+#menu .btn{display:block;margin:8px 0;border-radius:99px}
+#menu img{width:96px;height:96px;margin:auto}
+*{box-sizing:border-box;margin:0}
+body{font:15px/1.5 Roboto,system-ui,sans-serif;color:var(--ink);padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+a{color:inherit;text-decoration:none}img{max-width:100%}
+header,nav{position:fixed;left:0;right:0;background:var(--glass);backdrop-filter:blur(14px);z-index:5}
+header{top:0;display:flex;justify-content:space-between;align-items:center;padding:calc(10px + env(safe-area-inset-top)) 16px 10px}
+nav{bottom:0;display:flex;padding-bottom:env(safe-area-inset-bottom)}
+nav a{flex:1;text-align:center;padding:10px 0;font-size:12px;color:var(--mute)}
+nav a b{display:block;font-size:20px;line-height:1.3}
+nav a[aria-current]{color:var(--p);font-weight:700}
+main{max-width:960px;margin:auto;padding:calc(72px + env(safe-area-inset-top)) 16px 0;animation:in .25s}
+@keyframes in{from{opacity:0;transform:translateY(6px)}}
+h1{font-size:28px;line-height:1.2}h2{font-size:19px;margin:24px 0 10px}
+button,.btn,input,textarea,select{font:inherit;color:inherit;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:9px 16px}
+button,.btn{cursor:pointer;position:relative;overflow:hidden;display:inline-block}
+.pri{background:var(--p);color:var(--on);border-color:var(--p);font-weight:700}
+input,textarea,select{width:100%;margin:4px 0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.2;transform:scale(0);animation:rip .5s forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(2.5);opacity:0}}
+.row{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.row>*{flex:none;scroll-snap-align:start}
+.tile{width:104px}.tile small,.mute{color:var(--mute);display:block}
+.tile strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;flex:none;font-size:28px;font-weight:700;color:#fff;object-fit:cover}
+.tile .ic{width:104px;height:104px;border-radius:26px;font-size:44px}
+.list{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.item,.box{background:var(--card);border-radius:16px;padding:12px}
+.item{display:flex;gap:12px;align-items:center;min-width:0}
+.ban{width:min(85vw,460px);min-height:170px;border-radius:24px;padding:20px;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;background-size:cover}
+.shot{width:170px;height:300px;border-radius:18px;object-fit:cover}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.ad{margin:16px 0;text-align:center}.ad iframe{border:0;width:100%;height:100px}
+.sk{height:90px;border-radius:16px;margin:12px 0;background:linear-gradient(90deg,var(--line),var(--card),var(--line));background-size:200%;animation:sk 1s linear infinite}
+@keyframes sk{to{background-position:-200%}}
+#toast{position:fixed;bottom:96px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;z-index:9}
+#toast:empty{display:none}
+dialog{margin:auto;border:0;border-radius:20px;background:var(--card);color:var(--ink);width:min(92vw,420px);padding:20px}
+dialog::backdrop{background:#0008;backdrop-filter:blur(4px)}
+@media(min-width:1200px){#side{position:fixed;right:16px;top:90px;width:180px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="pookie" aria-hidden="true"></div>
+<dialog id="menu" aria-label="Menu"><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt="Rocky Chowdhury logo"><h2>Rocky Chowdhury</h2><a class="btn" href="https://t.me/alveeevanroky320bot" target="_blank" rel="noopener">📢 Telegram Channel 01</a><a class="btn" href="https://t.me/rockylivetvapp" target="_blank" rel="noopener">📺 Telegram Channel 02</a><a class="btn" href="https://t.me/yourrocky320" target="_blank" rel="noopener">👥 Telegram Group</a><a class="btn" href="https://chat.whatsapp.com/GQ4gFp8LkrtLfgrXQgCIeA" target="_blank" rel="noopener">💬 WhatsApp Group</a><a class="btn" href="https://m.me/j/in7mrKSi23BchzrR/?send_source=gc%3Acopy_invite_link_t" target="_blank" rel="noopener">🌸 Messenger Public Group</a><a class="btn" href="https://m.me/61596957331025" target="_blank" rel="noopener">💌 Messenger Inbox</a><a class="btn" href="https://wa.me/8801621251318" target="_blank" rel="noopener">📱 WhatsApp: 01621251318</a><a class="btn" href="https://t.me/alveeevanrocky320" target="_blank" rel="noopener">✈️ Telegram Inbox</a><button data-do="shut">✕ Close</button></dialog>
+<header><button data-do="menu" aria-label="Open menu">☰</button><a class="brand" href="#home"><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt="">Rocky Chowdhury</a><button id="theme" aria-label="Toggle dark mode">◐</button></header>
+<!-- ADSTERRA HEADER BANNER -->
+<main id="view" tabindex="-1"><div class="sk"></div><div class="sk"></div><div class="sk"></div></main>
+<!-- ADSTERRA SIDEBAR BANNER -->
+<aside id="side" class="ad" data-ad="sidebar"></aside>
+<!-- ADSTERRA FOOTER BANNER -->
+<footer class="ad" data-ad="footer"></footer>
+<nav aria-label="Main"></nav>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<!-- ADSTERRA INTERSTITIAL PLACEHOLDER -->
+<!-- ADSTERRA SOCIAL BAR PLACEHOLDER -->
+<!-- ADSTERRA POPUNDER PLACEHOLDER -->
+
+<script type="module">
+/* ========== 1. CONFIG ========== */
+const firebaseConfig={
+ apiKey:"YOUR_FIREBASE_API_KEY",authDomain:"YOUR_FIREBASE_AUTH_DOMAIN",
+ projectId:"YOUR_FIREBASE_PROJECT_ID",storageBucket:"YOUR_FIREBASE_STORAGE_BUCKET",
+ messagingSenderId:"YOUR_FIREBASE_MESSAGING_SENDER_ID",appId:"YOUR_FIREBASE_APP_ID",
+ measurementId:"YOUR_FIREBASE_MEASUREMENT_ID"};
+const LIVE=!firebaseConfig.apiKey.startsWith("YOUR_");
+const SW_ENABLED=false; // set true after adding sw.js (see end of file)
+
+/* ========== 2. ADSTERRA CODE ==========
+ Paste each unit's HTML between the backticks. In pasted code, escape the slash in closing script tags: <\/script>.
+ Toggle in Firestore: settings/ads {header:true, home:false, ..., directUrl:"https://..."} */
+const AD_CODE={
+ header:``,home:``,inline:``,native:``,details:``,download:``,footer:``,sidebar:``,interstitial:``,rewarded:``};
+const AD_SCRIPTS={socialbar:"",popunder:""}; // https script URLs
+const AD_NAMES={header:"HEADER BANNER",home:"HOME BANNER",inline:"INLINE BANNER",native:"NATIVE BANNER",details:"APP DETAILS BANNER",download:"DOWNLOAD PAGE BANNER",footer:"FOOTER BANNER",sidebar:"SIDEBAR BANNER",interstitial:"INTERSTITIAL PLACEHOLDER",rewarded:"REWARDED CTA PLACEHOLDER"};
+
+/* ========== 3. STATE + HELPERS ========== */
+const $=(s,r=document)=>r.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const safe=u=>/^https:\/\/[^\s"'()\\]+$/.test(u||"")?u:"";
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const toast=m=>{$("#toast").textContent=m;setTimeout(()=>$("#toast").textContent="",2500)};
+const S={apps:[],categories:[],banners:[],notifications:[],trending:[],update_logs:[],ads:{},user:null,
+ fav:store.get("fav",[]),hist:store.get("hist",[]),reviews:store.get("reviews",[])};
+let F=null; // Firebase handles
+
+const demo=(id,name,type,category,rating,downloads,extra={})=>({id,name,type,category,rating,downloads,version:"1.0.0",size:"24 MB",developer:"Sample Studio",description:`${name} is a sample listing. Replace it from the admin dashboard.`,permissions:["Internet access"],updated:"2026-12-01",...extra});
+const DEMO=[demo("notes","Pocket Notes","app","Productivity",4.6,12400,{editor:true}),demo("sky","Sky Hopper","game","Arcade",4.4,58200),demo("fit","Stride Log","app","Health",4.2,8100),demo("chess","Quiet Chess","game","Puzzle",4.8,30100,{editor:true}),demo("cam","Lumen Camera","app","Photography",4.0,21900),demo("race","Dune Racer","game","Racing",4.3,44000)];
+
+/* ========== 4. VIEW PARTS ========== */
+const hue=s=>[...String(s)].reduce((a,c)=>a+c.charCodeAt(0)*7,0)%360;
+const grad=s=>`linear-gradient(135deg,hsl(${hue(s)} 60% 42%),hsl(${hue(s)+50} 65% 28%))`;
+const icon=a=>safe(a.icon)?`<img class="ic" loading="lazy" src="${esc(a.icon)}" alt="">`:`<span class="ic" style="background:${grad(a.name)}" aria-hidden="true">${esc(a.name?.[0])}</span>`;
+const tile=a=>`<a class="tile" href="#app/${encodeURIComponent(a.id)}">${icon(a)}<strong>${esc(a.name)}</strong><small>★ ${esc(a.rating||"New")}</small></a>`;
+const item=(a,n)=>`<a class="item" href="#app/${encodeURIComponent(a.id)}">${n?`<b>${n}</b>`:""}${icon(a)}<span><strong>${esc(a.name)}</strong><span class="mute">${esc(a.category)}, ★ ${esc(a.rating||"New")}</span></span></a>`;
+const list=(x,rank)=>x.length?`<div class="list">${x.map((a,i)=>item(a,rank&&i+1)).join("")}</div>`:`<p class="mute">Nothing here yet. Browse Home to find something.</p>`;
+const rail=(t,x)=>x.length?`<h2>${t}</h2><div class="row">${x.map(tile).join("")}</div>`:"";
+const ad=k=>`<!-- ADSTERRA ${AD_NAMES[k]} --><div class="ad" data-ad="${k}"></div>`;
+function fillAds(root=document){root.querySelectorAll("[data-ad]").forEach(el=>{const k=el.dataset.ad;if(el.firstChild||S.ads[k]===false||!AD_CODE[k])return;
+ const f=document.createElement("iframe");f.title="Advertisement";f.sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox";f.srcdoc=AD_CODE[k];el.append(f)})}
+const by=k=>[...S.apps].sort((a,b)=>String(b[k]??"").localeCompare(String(a[k]??""),undefined,{numeric:true}));
+const catLinks=()=>`<div class="row">${[...new Set([...S.categories.map(c=>c.name),...S.apps.map(a=>a.category)])].filter(Boolean).map(c=>`<a class="btn" href="#search/${encodeURIComponent(c)}">${esc(c)}</a>`).join("")}</div>`;
+
+/* ========== 5. PAGES ========== */
+const pages={
+ home(){const b=S.banners.length?S.banners:[{title:"Rocky Chowdhury 🎀",text:"Cute apps and games, all in one place.",image:"https://i.imgur.com/v5bWHvm.jpeg"}];
+  const t=S.trending.map(x=>S.apps.find(a=>a.id===x.appId)).filter(Boolean);
+  return `<h1>Discover</h1><div class="row">${b.map(x=>`<div class="ban" style="${safe(x.image)?`background-image:url(${esc(x.image)})`:`background:${grad(x.title)}`}"><h2>${esc(x.title)}</h2><span>${esc(x.text)}</span></div>`).join("")}</div>${ad("home")}${rail("Trending",t.length?t:by("downloads").slice(0,8))}${rail("Editor’s picks",S.apps.filter(a=>a.editor))}<h2>Categories</h2>${catLinks()}<h2>Top charts</h2>${list(by("downloads").slice(0,5),true)}${ad("native")}${rail("Recently updated",by("updated").slice(0,8))}${rail("Recommended for you",by("rating").slice(0,8))}`},
+ games:()=>`<h1>Games</h1>${list(by("downloads").filter(a=>a.type==="game"),true)}${ad("inline")}`,
+ apps:()=>`<h1>Apps</h1>${list(by("downloads").filter(a=>a.type!=="game"),true)}${ad("inline")}`,
+ search:q=>`<h1>Search</h1><input id="q" type="search" list="sug" maxlength="50" placeholder="Name, developer or category" aria-label="Search" value="${esc(q)}"><datalist id="sug">${S.apps.map(a=>`<option value="${esc(a.name)}">`).join("")}</datalist>${catLinks()}<div id="res">${results(q)}</div>`,
+ profile(){const u=S.user,has=ids=>ids.map(i=>S.apps.find(a=>a.id===i)).filter(Boolean);
+  return `<h1>${esc(u?.displayName||(u?"Guest":"Your profile"))}</h1><div class="acts">${u&&!u.isAnonymous?`<button data-do="out">Sign out</button>`:`<button class="pri" data-do="google">Sign in with Google</button>${u?"":`<button data-do="anon">Continue as guest</button>`}`}</div><h2>Wishlist</h2>${list(has(S.fav))}<h2>Download history</h2>${list(has(S.hist))}<h2>Notifications</h2>${S.notifications.map(n=>`<div class="box"><strong>${esc(n.title)}</strong><span class="mute">${esc(n.body)}</span></div>`).join("")||`<p class="mute">No notifications yet.</p>`}<h2>Settings</h2><div class="acts"><button data-do="theme">Toggle dark mode</button><button data-do="clear">Clear data on this device</button></div>`},
+ app(id){const a=S.apps.find(x=>x.id===id);if(!a)return `<h1>App not found</h1><a class="btn" href="#home">Go home</a>`;
+  const rv=S.reviews.filter(r=>r.appId===id),avg=rv.length?(rv.reduce((s,r)=>s+r.stars,0)/rv.length).toFixed(1):a.rating;
+  const shots=(a.screenshots||[]).filter(safe),logs=[...(a.history||[]),...S.update_logs.filter(l=>l.appId===id)];
+  return `<div class="item">${icon(a)}<div><h1>${esc(a.name)}</h1><span class="mute">${esc(a.developer)} ${esc(a.contact)}</span></div></div><div class="acts"><button class="pri" data-do="install" data-id="${esc(id)}">Install</button><button data-do="fav" data-id="${esc(id)}" aria-pressed="${S.fav.includes(id)}">${S.fav.includes(id)?"♥ Saved":"♡ Save"}</button><button data-do="share">Share</button></div><p>★ ${esc(avg||"New")}, ${Number(a.downloads||0).toLocaleString()} downloads, ${esc(a.size)}, version ${esc(a.version)}</p>
+  <h2>Screenshots</h2><div class="row">${shots.length?shots.map(s=>`<img class="shot" loading="lazy" src="${esc(s)}" alt="Screenshot of ${esc(a.name)}">`).join(""):[1,2,3].map(n=>`<div class="shot" style="background:${grad(a.name+n)}" role="img" aria-label="Screenshot placeholder"></div>`).join("")}</div>${ad("details")}<h2>About</h2><p>${esc(a.description)}</p><h2>Permissions</h2><p>${esc((a.permissions||[]).join(", ")||"None listed")}</p><h2>Update history</h2>${logs.map(l=>`<p><b>${esc(l.version)}</b> ${esc(l.date)} ${esc(l.notes)}</p>`).join("")||`<p class="mute">Last updated ${esc(a.updated)}</p>`}
+  <h2>Reviews</h2><form data-id="${esc(id)}"><select name="stars" aria-label="Stars">${[5,4,3,2,1].map(n=>`<option value="${n}">${n} stars</option>`).join("")}</select><textarea name="text" required maxlength="500" aria-label="Your review" placeholder="What did you think?"></textarea><button class="pri">Post review</button></form>${rv.map(r=>`<div class="box"><b>${"★".repeat(Math.min(5,Math.max(0,r.stars|0)))}</b> ${esc(r.name)}<p>${esc(r.text)}</p></div>`).join("")}${rail("Related apps",S.apps.filter(x=>x.category===a.category&&x.id!==id||x.type===a.type&&x.id!==id).slice(0,8))}`},
+ admin:()=>`<h1>Admin</h1>${!F?`<p>Add your Firebase config to use the dashboard.</p>`:!S.admin?`<p>Sign in with an admin Google account.</p><button class="pri" data-do="google">Sign in with Google</button>`:`<select id="col" aria-label="Collection">${["apps","categories","banners","users","reviews","ratings","notifications","ads","settings","analytics","featured","trending","downloads","favorites","update_logs"].map(c=>`<option>${c}</option>`).join("")}</select><button data-do="load">Load</button><select id="docs" aria-label="Document"></select><input id="docid" placeholder="Document ID (blank creates new)" aria-label="Document ID"><textarea id="json" rows="12" aria-label="Document JSON">{}</textarea><div class="acts"><button class="pri" data-do="save">Save</button><button data-do="del">Delete</button></div>`}`
+};
+function results(q=""){const t=q.trim().toLowerCase();return list(S.apps.filter(a=>[a.name,a.developer,a.category].join(" ").toLowerCase().includes(t)))}
+function render(){const[p,arg]=location.hash.slice(1).split("/");const page=Object.hasOwn(pages,p)?p:"home";let a="";try{a=decodeURIComponent(arg||"")}catch{}
+ const v=$("#view");v.innerHTML=pages[page](a);v.style.animation="none";v.offsetHeight;v.style.animation="";
+ $("nav").innerHTML=[["home","⌂","Home"],["games","◆","Games"],["apps","▦","Apps"],["search","⌕","Search"],["profile","☺","Profile"]].map(([k,i,n])=>`<a href="#${k}" ${k===page?'aria-current="page"':""}><b aria-hidden="true">${i}</b>${n}</a>`).join("");
+ fillAds()}
+
+/* ========== 6. ACTIONS ========== */
+const persist=async()=>{store.set("fav",S.fav);store.set("hist",S.hist);if(F&&S.user)await F.setDoc(F.ref("users",S.user.uid),{favorites:S.fav,history:S.hist},{merge:true})};
+const ensureUser=async()=>{if(F&&!S.user){S.user=(await F.signInAnonymously(F.auth)).user}};
+function sheet(a){const d=$("#dlg"),url=safe(a.apkUrl),direct=safe(S.ads.directUrl);
+ d.innerHTML=`<h2>Download ${esc(a.name)}</h2>${ad("interstitial")}${ad("download")}<!-- ADSTERRA REWARDED CTA PLACEHOLDER --><div class="ad" data-ad="rewarded"></div><div class="acts">${url?`<a class="btn pri" href="${esc(url)}" target="_blank" rel="noopener">Download file</a>`:`<p>No download file has been added yet.</p>`}<!-- ADSTERRA DIRECT LINK BUTTON PLACEHOLDER -->${direct?`<a class="btn" href="${esc(direct)}" target="_blank" rel="noopener sponsored">Sponsored link</a>`:""}<button data-do="close">Close</button></div>`;d.showModal();fillAds(d)}
+const actions={
+ menu(){$('#menu').showModal()},
+ shut(){$('#menu').close()},
+ theme(){const d=document.documentElement.classList.toggle("dark");store.set("dark",d)},
+ close(){$("#dlg").close()},
+ clear(){S.fav=[];S.hist=[];["fav","hist","reviews"].forEach(k=>store.set(k,[]));render();toast("Device data cleared")},
+ async google(){if(!F)return toast("Add your Firebase config first");await F.signInWithPopup(F.auth,new F.GoogleAuthProvider())},
+ async anon(){if(!F)return toast("Add your Firebase config first");await ensureUser();render()},
+ async out(){await F.signOut(F.auth)},
+ async fav(id){await ensureUser();S.fav=S.fav.includes(id)?S.fav.filter(x=>x!==id):[...S.fav,id];render();await persist();
+  if(F){const r=F.ref("favorites",`${S.user.uid}_${id}`);S.fav.includes(id)?await F.setDoc(r,{uid:S.user.uid,appId:id}):await F.deleteDoc(r)}},
+ async install(id){const a=S.apps.find(x=>x.id===id);sheet(a);if(S.hist.includes(id))return;await ensureUser();S.hist.push(id);
+  if(F){await F.setDoc(F.ref("downloads",`${S.user.uid}_${id}`),{uid:S.user.uid,appId:id,at:F.serverTimestamp()});await F.updateDoc(F.ref("apps",id),{downloads:F.increment(1)})}await persist()},
+ async share(){try{navigator.share?await navigator.share({title:document.title,url:location.href}):(await navigator.clipboard.writeText(location.href),toast("Link copied"))}catch{}},
+ async load(){const c=$("#col").value;S.rows=await F.all(c);$("#docs").innerHTML=`<option value="">New document</option>`+S.rows.map(r=>`<option>${esc(r.id)}</option>`).join("");$("#docid").value="";$("#json").value="{}";S.col=c},
+ async save(){let data;try{data=JSON.parse($("#json").value)}catch{return toast("Fix the JSON, then save")}
+  if(!data||typeof data!=="object"||Array.isArray(data))return toast("Use a JSON object");
+  const id=$("#docid").value.trim();if(id.includes("/"))return toast("IDs can’t contain /");
+  await F.setDoc(id?F.ref(S.col||$("#col").value,id):F.newRef(S.col||$("#col").value),data);await actions.load();toast("Saved. Reload to see it in the store")},
+ async del(){const id=$("#docid").value;if(!id||!S.col)return;$("#dlg").innerHTML=`<p>Delete ${esc(id)}?</p><div class="acts"><button data-do="really" data-id="${esc(id)}">Delete</button><button data-do="close">Cancel</button></div>`;$("#dlg").showModal()},
+ async really(id){await F.deleteDoc(F.ref(S.col,id));$("#dlg").close();await actions.load();toast("Deleted")}
+};
+const run=async(fn,...x)=>{try{await fn(...x)}catch(e){console.warn(e);toast("That didn’t work. Check your connection and permissions.")}};
+addEventListener("click",e=>{const b=e.target.closest("[data-do]");if(b)run(actions[b.dataset.do],b.dataset.id)});
+addEventListener("pointerdown",e=>{const b=e.target.closest("button,.btn,.item,nav a");if(!b)return;const r=b.getBoundingClientRect(),s=document.createElement("span"),d=Math.max(r.width,r.height);
+ b.style.position="relative";b.style.overflow="hidden";s.className="rip";s.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.append(s);setTimeout(()=>s.remove(),500)});
+addEventListener("input",e=>{if(e.target.id==="q")$("#res").innerHTML=results(e.target.value)});
+addEventListener("change",e=>{if(e.target.id!=="docs")return;const r=S.rows.find(x=>x.id===e.target.value)||{},{id,...data}=r;$("#docid").value=id||"";$("#json").value=JSON.stringify(data,null,2)});
+addEventListener("submit",e=>{e.preventDefault();run(async()=>{const f=e.target,id=f.dataset.id,text=f.text.value.trim().slice(0,500);if(!text)return;await ensureUser();
+ const uid=S.user?.uid||"local",stars=Math.min(5,Math.max(1,+f.stars.value)),r={appId:id,uid,stars,text,name:(S.user?.displayName||"Guest").slice(0,60)};
+ if(F){await F.setDoc(F.ref("reviews",`${uid}_${id}`),r);await F.setDoc(F.ref("ratings",`${uid}_${id}`),{appId:id,uid,stars})}
+ S.reviews=[r,...S.reviews.filter(x=>!(x.appId===id&&x.uid===uid))];if(!F)store.set("reviews",S.reviews);render();toast("Review posted")})});
+$("#theme").onclick=actions.theme;
+addEventListener("hashchange",()=>{$("#dlg").close();render();scrollTo(0,0)});
+
+/* ========== 7. FIREBASE + BOOT ========== */
+async function connect(){
+ const base="https://www.gstatic.com/firebasejs/10.12.2/firebase-";
+ const[A,au,fs]=await Promise.all(["app","auth","firestore"].map(n=>import(`${base}${n}.js`)));
+ const app=A.initializeApp(firebaseConfig),auth=au.getAuth(app);
+ const db=fs.initializeFirestore(app,{localCache:fs.persistentLocalCache()});
+ F={...au,...fs,auth,ref:(c,id)=>fs.doc(db,c,id),newRef:c=>fs.doc(fs.collection(db,c)),
+  all:async c=>(await fs.getDocs(fs.collection(db,c))).docs.map(d=>({...d.data(),id:d.id}))};
+ await Promise.all(["apps","categories","banners","notifications","trending","reviews","update_logs"].map(async c=>{try{S[c]=await F.all(c)}catch(e){console.warn(c,e.code)}}));
+ try{S.ads=(await F.getDoc(F.ref("settings","ads"))).data()||{}}catch{}
+ au.onAuthStateChanged(auth,u=>run(async()=>{S.user=u;S.admin=false;
+  if(u){S.admin=(await F.getDoc(F.ref("admins",u.uid))).exists();const d=(await F.getDoc(F.ref("users",u.uid))).data()||{};S.fav=[...new Set([...S.fav,...(d.favorites||[])])];S.hist=[...new Set([...S.hist,...(d.history||[])])]}
+  else{S.fav=[];S.hist=[];store.set("fav",[]);store.set("hist",[])}render()}));
+}
+if(store.get("dark",matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.classList.add("dark");
+if(LIVE){try{await connect()}catch(e){console.warn(e);toast("Couldn’t connect. Try reloading.")}}else{try{const r=await fetch("/api/apps");S.apps=(await r.json()).apps}catch{S.apps=DEMO}if(!S.apps?.length)S.apps=DEMO}
+render();
+for(let i=0;i<22;i++){const h=document.createElement("span");h.textContent=["💗","🎀","🌸","✨","🧸"][i%5];h.style.cssText=`left:${Math.random()*96}%;font-size:${14+Math.random()*20}px;animation-duration:${9+Math.random()*10}s;animation-delay:-${Math.random()*18}s`;$("#pookie").append(h)}
+for(const[k,u]of Object.entries(AD_SCRIPTS))if(safe(u)&&S.ads[k]!==false){const s=document.createElement("script");s.src=u;s.async=true;document.body.append(s)}
+if(SW_ENABLED&&"serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+
+/* ========== 8. FIRESTORE RULES (paste into Firebase console) ==========
+rules_version='2';
+service cloud.firestore{match /databases/{db}/documents{
+ function admin(){return request.auth!=null && exists(/databases/$(db)/documents/admins/$(request.auth.uid));}
+ function mine(){return request.auth!=null && request.resource.data.uid==request.auth.uid;}
+ match /{c}/{id}{
+  allow read: if c in ['apps','categories','banners','notifications','trending','featured','reviews','ratings','update_logs','settings','ads'];
+  allow read, write: if admin();
+ }
+ match /admins/{uid}{allow get: if request.auth!=null && request.auth.uid==uid;}
+ match /users/{uid}{allow read, write: if request.auth!=null && request.auth.uid==uid;}
+ match /apps/{id}{allow update: if request.auth!=null
+   && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['downloads'])
+   && request.resource.data.downloads==resource.data.get('downloads',0)+1;}
+ match /reviews/{id}{allow create, update: if mine() && id.matches(request.auth.uid+'_.*')
+   && request.resource.data.stars in [1,2,3,4,5] && request.resource.data.text.size()<=500;}
+ match /ratings/{id}{allow create, update: if mine() && id.matches(request.auth.uid+'_.*')
+   && request.resource.data.stars in [1,2,3,4,5];}
+ match /favorites/{id}{allow create, update: if mine() && id.matches(request.auth.uid+'_.*');
+   allow delete: if request.auth!=null && id.matches(request.auth.uid+'_.*');}
+ match /downloads/{id}{allow create, update: if mine() && id.matches(request.auth.uid+'_.*');}
+}}
+Make yourself admin: create the document admins/{your Google user UID} in the console.
+
+========== OPTIONAL sw.js (separate file, required by browsers) ==========
+self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
+ e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open('v1').then(x=>x.put(e.request,c));return r})
+ .catch(()=>caches.match(e.request)))});
+*/
+</script>
+</body>
+</html>

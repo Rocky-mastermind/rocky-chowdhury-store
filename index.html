@@ -45,17 +45,40 @@ nav a.on{background:rgba(255,111,174,.75)}
 .peek header,.peek main,.peek nav,.peek #shade{display:none}
 #load{display:block;margin:10px auto}
 @media(min-width:800px){#more{display:grid;grid-template-columns:1fr 1fr;gap:0 10px}}
+#sky{position:fixed;inset:0;z-index:-2;overflow:hidden;background:linear-gradient(160deg,#0b1026,#1a1445 55%,#0a1d37)}
+#sky i{position:absolute;width:130vmax;height:130vmax;border-radius:50%;left:-60vmax;top:-60vmax;background:radial-gradient(circle,rgba(139,92,246,.55),transparent 60%);animation:drift 14s ease-in-out infinite alternate}
+#sky i:nth-child(2){left:auto;right:-70vmax;top:-20vmax;background:radial-gradient(circle,rgba(56,189,248,.42),transparent 60%);animation-duration:18s}
+#sky i:nth-child(3){top:auto;bottom:-75vmax;left:-30vmax;background:radial-gradient(circle,rgba(244,114,182,.4),transparent 60%);animation-duration:22s}
+#sky b{position:absolute;inset:0;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 110px,#cfe8ff,transparent),radial-gradient(2px 2px at 150px 60px,#ffe9b0,transparent);background-size:190px 170px;animation:twinkle 3s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(22vw,16vh) scale(1.15)}}
+@keyframes twinkle{from{opacity:.25}to{opacity:.85}}
+body{background:#0b1026;color:#f1f0ff}
+video#bg,video#v{position:fixed;inset:auto;left:0;bottom:0;width:1px;height:1px;opacity:0;pointer-events:none}
+#shade{background:none}
+header,nav{background:rgba(18,18,48,.72);backdrop-filter:blur(14px);text-shadow:none}
+header b,h2{color:#c4b5fd;font-family:cursive}
+nav a.on{background:rgba(139,92,246,.4)}
+.app,dialog{background:rgba(255,255,255,.09);color:#f1f0ff;border:1px solid rgba(255,255,255,.18);box-shadow:0 8px 24px rgba(0,0,0,.3)}
+dialog{background:#17163a}
+dialog h2{color:#c4b5fd!important}
+button,.btn,.app .btn,#any,#peek{background:linear-gradient(135deg,#8b5cf6,#3b82f6);color:#fff;box-shadow:0 4px 14px rgba(99,102,241,.45)}
+#chips button{background:rgba(255,255,255,.08);border-color:rgba(196,181,253,.45)}
+#chips button.on{background:#c4b5fd;color:#17163a}
+.heart,.app .heart{background:none;box-shadow:none;color:#f9a8d4}
+.logo{border-color:#c4b5fd;box-shadow:0 0 18px #8b5cf6}
+.peek header,.peek main,.peek nav{display:none}
 </style>
 </head>
 <body>
 <video id="bg" autoplay loop muted playsinline preload="auto"><source src="/bg.mp4" type="video/mp4"><source src="https://i.imgur.com/d6zegif.mp4" type="video/mp4"></video><div id="shade"></div>
+<div id="sky" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
 <header><button id="open" aria-label="Open menu">☰</button><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt=""><b>Rocky Chowdhury</b></header>
 <dialog id="menu"><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt=""><h2 style="color:#c2185b">Rocky Chowdhury</h2><div id="links"></div><button id="close">Close</button></dialog>
 <!-- ADSTERRA HEADER BANNER -->
 <main><input id="q" type="search" placeholder="Search apps and games" aria-label="Search"><a id="any" class="btn" href="https://play.google.com/store/apps" target="_blank" rel="noopener">🔎 Find any app on Google Play</a><div id="chips"></div><div id="list">Loading...</div><section id="online"><h2>Explore more</h2><div id="more"></div><button id="load">Load more</button></section></main>
 <!-- ADSTERRA FOOTER BANNER -->
 <button id="sound">🔇 Tap for sound</button>
-<button id="peek">🎬 Watch video</button>
+<button id="peek">🎬 Watch animation</button>
 <nav><a href="#home">Home</a><a href="#game">Games</a><a href="#app">Apps</a><a href="#saved">Wishlist</a></nav>
 <script>
 const $=s=>document.querySelector(s);
@@ -118,7 +141,7 @@ const soundOn=()=>{v.muted=false;v.play().then(()=>s.hidden=true).catch(()=>{v.m
 soundOn();
 addEventListener("click",soundOn,{once:true});
 s.onclick=soundOn;
-$("#peek").onclick=e=>e.target.textContent=document.body.classList.toggle("peek")?"✕ Back to apps":"🎬 Watch video";
+$("#peek").onclick=e=>e.target.textContent=document.body.classList.toggle("peek")?"✕ Back to apps":"🎬 Watch animation";
 </script>
 </body>
 </html>

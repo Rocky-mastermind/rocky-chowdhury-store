@@ -327,7 +327,7 @@ s.onclick=soundOn;
   var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
   var dismissed=0;
   try{dismissed=+localStorage.getItem("rockyInstallDismissed")||0}catch(e){}
-  if (standalone || Date.now()-dismissed < 7*24*60*60*1000) return;
+  if (standalone || navigator.userAgent.indexOf("RockyStoreApp")>-1 || Date.now()-dismissed < 7*24*60*60*1000) return;
   // Always show the button, even if the browser does not fire its own
   // install prompt, so every visitor can download the app.
   wrap.style.display="flex";

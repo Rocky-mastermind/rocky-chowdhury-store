@@ -121,6 +121,12 @@ body{background:#000}
 #info{margin:0 0 0 auto;border-radius:24px 0 0 24px;background:linear-gradient(170deg,#1b1745,#05070f);border:1px solid rgba(196,181,253,.4)}
 #info .btn{border-radius:14px}
 @media(display-mode:standalone){header{padding-top:calc(10px + env(safe-area-inset-top))}body{padding-top:calc(76px + env(safe-area-inset-top))}#rockyInstallWrap{display:none!important}}
+#stores{margin:auto auto 0;height:auto;max-height:88dvh;width:min(100vw,480px);border-radius:24px 24px 0 0;background:linear-gradient(170deg,#1b1745,#05070f);border:1px solid rgba(196,181,253,.4);color:#f1f0ff;text-align:left;padding:20px}
+#stores h2{color:#c4b5fd}
+#stores p{color:#aab3e8;font-size:13px;margin-bottom:6px}
+#stores .btn{display:block;width:100%;margin-top:9px;text-align:center}
+#stores .rec{outline:2px solid #ffd54d}
+#stores button{display:block;width:100%;margin-top:9px;background:rgba(255,255,255,.12)}
 </style>
 </head>
 <body>
@@ -211,7 +217,7 @@ function show(){
   if(tab.startsWith("d/")){
     $("#chips").innerHTML="";
     const a=apps.find(x=>"d/"+encodeURIComponent(x.id)===tab);
-    $("#list").innerHTML=a?`<a class="back" href="#home">← Back</a><div class="hero">${icon(a)}<div><h1>${esc(a.name)}</h1><small>${esc(a.category)}</small><small data-r="${esc(a.id)}"></small></div></div><a class="btn big" href="${install(a)}" target="_blank" rel="noopener">Get it on Google Play</a><button class="heart" data-id="${esc(a.id)}">${saved.includes(a.id)?"♥ In wishlist":"♡ Add to wishlist"}</button><h2>About this ${a.type}</h2><p>Tap the button to open ${esc(a.name)} on Google Play, where you can read its ratings, reviews and details.</p>${rail("Similar",apps.filter(x=>x.category===a.category&&x.id!==a.id))}`:"<p>App not found.</p>";
+    $("#list").innerHTML=a?`<a class="back" href="#home">← Back</a><div class="hero">${icon(a)}<div><h1>${esc(a.name)}</h1><small>${esc(a.category)}</small><small data-r="${esc(a.id)}"></small></div></div><a class="btn big" href="${install(a)}" target="_blank" rel="noopener">Get this app</a><button class="heart" data-id="${esc(a.id)}">${saved.includes(a.id)?"♥ In wishlist":"♡ Add to wishlist"}</button><h2>About this ${a.type}</h2><p>Tap Get this app and choose your phone's official app store. If your phone has no Google Play, choose V-Appstore or your phone brand's store.</p>${rail("Similar",apps.filter(x=>x.category===a.category&&x.id!==a.id))}`:"<p>App not found.</p>";
     return;
   }
   const pool=apps.filter(a=>(tab==="home"||(tab==="saved"?saved.includes(a.id):a.type===tab))&&a.name.toLowerCase().includes(q));
@@ -224,7 +230,7 @@ function show(){
     html=rail("Suggested for you",list.filter((a,i)=>i%5===0))+rail("Popular games",list.filter(a=>a.type==="game"))+rail("Popular apps",list.filter(a=>a.type==="app"))+(list.length?"<h2>All</h2>":"");
   }
   if(q&&list.length){const a=list[0];
-    html=`<a class="go hero" href="${link(a)}">${icon(a)}<span><b>${esc(a.name)}</b><small>${esc(a.category)}</small><small data-r="${esc(a.id)}"></small></span></a><a class="btn big" href="${install(a)}" target="_blank" rel="noopener">Get it on Google Play</a>`;
+    html=`<a class="go hero" href="${link(a)}">${icon(a)}<span><b>${esc(a.name)}</b><small>${esc(a.category)}</small><small data-r="${esc(a.id)}"></small></span></a><a class="btn big" href="${install(a)}" target="_blank" rel="noopener">Get this app</a>`;
     html+=list.slice(1).map(rowItem).join("");
   }else html+=list.map(rowItem).join("");
   $("#chips").hidden=!!q;
@@ -248,6 +254,58 @@ const soundOn=()=>{v.muted=false;v.play().then(()=>s.hidden=true).catch(()=>{})}
 soundOn();
 addEventListener("click",soundOn,{once:true});
 s.onclick=soundOn;
+</script>
+<!-- Official store chooser: works on phones with or without Google Play -->
+<dialog id="stores" aria-label="Choose your app store"></dialog>
+<script>
+(function(){
+  var box=document.getElementById("stores");
+  function brandStore(ua){
+    ua=ua.toLowerCase();
+    if(ua.indexOf("vivo")>-1) return "V-Appstore";
+    if(ua.indexOf("samsung")>-1||/sm-[a-z0-9]/.test(ua)) return "Galaxy Store";
+    if(ua.indexOf("xiaomi")>-1||ua.indexOf("redmi")>-1||ua.indexOf("poco")>-1) return "GetApps";
+    if(ua.indexOf("oppo")>-1||ua.indexOf("realme")>-1) return "OPPO App Market";
+    if(ua.indexOf("huawei")>-1||ua.indexOf("honor")>-1) return "AppGallery";
+    return "";
+  }
+  document.addEventListener("click",function(e){
+    var link=e.target.closest("a");
+    if(!link||box.contains(link)) return;
+    if(link.href.indexOf("https://play.google.com/store/apps/details")!==0) return;
+    var id=new URL(link.href).searchParams.get("id");
+    if(!id) return;
+    e.preventDefault();
+    var pkg=encodeURIComponent(id);
+    var app=(typeof apps!=="undefined")?apps.find(function(a){return a.id===id}):null;
+    var name=app?app.name:id;
+    var stores=[
+      ["Google Play","https://play.google.com/store/apps/details?id="+pkg,true],
+      ["V-Appstore (vivo)","vivomarket://details?id="+pkg,false],
+      ["Galaxy Store (Samsung)","samsungapps://ProductDetail/"+pkg,false],
+      ["GetApps (Xiaomi)","mimarket://details?id="+pkg,false],
+      ["OPPO App Market (OPPO / realme)","oppomarket://details?packagename="+pkg,false],
+      ["AppGallery (Huawei / HONOR)","appmarket://details?id="+pkg,false],
+      ["My phone's app store","market://details?id="+pkg,false]
+    ];
+    var rec=brandStore(navigator.userAgent);
+    stores.sort(function(a,b){
+      var ar=a[0].indexOf(rec)===0?0:1, br=b[0].indexOf(rec)===0?0:1;
+      return ar-br;
+    });
+    box.innerHTML="<h2>Get "+name.replace(/[<>&"]/g,"")+"</h2>"
+      +"<p>Choose your phone's official app store. No Google Play on your phone? Choose V-Appstore or your phone brand's store.</p>"
+      +stores.map(function(s){
+          var isRec=rec&&s[0].indexOf(rec)===0;
+          return '<a class="btn'+(isRec?' rec':'')+'" href="'+s[1]+'"'
+            +(s[2]?' target="_blank" rel="noopener"':'')
+            +'>'+s[0]+(isRec?' ★ Recommended for your phone':'')+'</a>';
+        }).join("")
+      +'<button type="button" onclick="this.closest(\'dialog\').close()">Cancel</button>';
+    if(typeof box.showModal==="function") box.showModal();
+    else location.href=link.href;
+  });
+})();
 </script>
 <!-- Rocky Store app: install button + service worker.
      The site/API always load fresh, so changes auto-update in the app. -->

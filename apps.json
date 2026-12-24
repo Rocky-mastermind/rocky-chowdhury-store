@@ -173,5 +173,299 @@
   "id": "com.mojang.minecraftpe",
   "domain": "minecraft.net",
   "category": "Adventure"
+ },
+ {
+  "type": "app",
+  "name": "X",
+  "id": "com.twitter.android",
+  "domain": "x.com",
+  "category": "Social"
+ },
+ {
+  "type": "app",
+  "name": "Pinterest",
+  "id": "com.pinterest",
+  "domain": "pinterest.com",
+  "category": "Social"
+ },
+ {
+  "type": "app",
+  "name": "Reddit",
+  "id": "com.reddit.frontpage",
+  "domain": "reddit.com",
+  "category": "Social"
+ },
+ {
+  "type": "app",
+  "name": "LinkedIn",
+  "id": "com.linkedin.android",
+  "domain": "linkedin.com",
+  "category": "Social"
+ },
+ {
+  "type": "app",
+  "name": "Discord",
+  "id": "com.discord",
+  "domain": "discord.com",
+  "category": "Communication"
+ },
+ {
+  "type": "app",
+  "name": "Viber",
+  "id": "com.viber.voip",
+  "domain": "viber.com",
+  "category": "Communication"
+ },
+ {
+  "type": "app",
+  "name": "Zoom",
+  "id": "us.zoom.videomeetings",
+  "domain": "zoom.us",
+  "category": "Communication"
+ },
+ {
+  "type": "app",
+  "name": "Gmail",
+  "id": "com.google.android.gm",
+  "domain": "gmail.com",
+  "category": "Tools"
+ },
+ {
+  "type": "app",
+  "name": "Google Photos",
+  "id": "com.google.android.apps.photos",
+  "domain": "photos.google.com",
+  "category": "Tools"
+ },
+ {
+  "type": "app",
+  "name": "Google Drive",
+  "id": "com.google.android.apps.docs",
+  "domain": "drive.google.com",
+  "category": "Tools"
+ },
+ {
+  "type": "app",
+  "name": "Google Translate",
+  "id": "com.google.android.apps.translate",
+  "domain": "translate.google.com",
+  "category": "Tools"
+ },
+ {
+  "type": "app",
+  "name": "Firefox",
+  "id": "org.mozilla.firefox",
+  "domain": "mozilla.org",
+  "category": "Tools"
+ },
+ {
+  "type": "app",
+  "name": "Brave",
+  "id": "com.brave.browser",
+  "domain": "brave.com",
+  "category": "Tools"
+ },
+ {
+  "type": "app",
+  "name": "Truecaller",
+  "id": "com.truecaller",
+  "domain": "truecaller.com",
+  "category": "Tools"
+ },
+ {
+  "type": "app",
+  "name": "VLC",
+  "id": "org.videolan.vlc",
+  "domain": "videolan.org",
+  "category": "Video"
+ },
+ {
+  "type": "app",
+  "name": "MX Player",
+  "id": "com.mxtech.videoplayer.ad",
+  "domain": "mxplayer.in",
+  "category": "Video"
+ },
+ {
+  "type": "app",
+  "name": "SoundCloud",
+  "id": "com.soundcloud.android",
+  "domain": "soundcloud.com",
+  "category": "Music"
+ },
+ {
+  "type": "app",
+  "name": "Shazam",
+  "id": "com.shazam.android",
+  "domain": "shazam.com",
+  "category": "Music"
+ },
+ {
+  "type": "app",
+  "name": "Picsart",
+  "id": "com.picsart.studio",
+  "domain": "picsart.com",
+  "category": "Design"
+ },
+ {
+  "type": "app",
+  "name": "Lightroom",
+  "id": "com.adobe.lrmobile",
+  "domain": "adobe.com",
+  "category": "Design"
+ },
+ {
+  "type": "app",
+  "name": "Duolingo",
+  "id": "com.duolingo",
+  "domain": "duolingo.com",
+  "category": "Education"
+ },
+ {
+  "type": "app",
+  "name": "ChatGPT",
+  "id": "com.openai.chatgpt",
+  "domain": "chatgpt.com",
+  "category": "AI"
+ },
+ {
+  "type": "app",
+  "name": "Claude",
+  "id": "com.anthropic.claude",
+  "domain": "claude.ai",
+  "category": "AI"
+ },
+ {
+  "type": "app",
+  "name": "Gemini",
+  "id": "com.google.android.apps.bard",
+  "domain": "gemini.google.com",
+  "category": "AI"
+ },
+ {
+  "type": "app",
+  "name": "Daraz",
+  "id": "com.daraz.android",
+  "domain": "daraz.com.bd",
+  "category": "Shopping"
+ },
+ {
+  "type": "app",
+  "name": "AliExpress",
+  "id": "com.alibaba.aliexpresshd",
+  "domain": "aliexpress.com",
+  "category": "Shopping"
+ },
+ {
+  "type": "app",
+  "name": "Pathao",
+  "id": "com.pathao.user",
+  "domain": "pathao.com",
+  "category": "Travel"
+ },
+ {
+  "type": "app",
+  "name": "Uber",
+  "id": "com.ubercab",
+  "domain": "uber.com",
+  "category": "Travel"
+ },
+ {
+  "type": "game",
+  "name": "Call of Duty Mobile",
+  "id": "com.activision.callofduty.shooter",
+  "domain": "callofduty.com",
+  "category": "Action"
+ },
+ {
+  "type": "game",
+  "name": "Genshin Impact",
+  "id": "com.miHoYo.GenshinImpact",
+  "domain": "hoyoverse.com",
+  "category": "Adventure"
+ },
+ {
+  "type": "game",
+  "name": "Mobile Legends",
+  "id": "com.mobile.legends",
+  "domain": "mobilelegends.com",
+  "category": "Action"
+ },
+ {
+  "type": "game",
+  "name": "Brawl Stars",
+  "id": "com.supercell.brawlstars",
+  "domain": "supercell.com",
+  "category": "Action"
+ },
+ {
+  "type": "game",
+  "name": "Clash Royale",
+  "id": "com.supercell.clashroyale",
+  "domain": "supercell.com",
+  "category": "Strategy"
+ },
+ {
+  "type": "game",
+  "name": "EA SPORTS FC Mobile",
+  "id": "com.ea.gp.fifamobile",
+  "domain": "ea.com",
+  "category": "Sports"
+ },
+ {
+  "type": "game",
+  "name": "eFootball",
+  "id": "jp.konami.pesam",
+  "domain": "konami.com",
+  "category": "Sports"
+ },
+ {
+  "type": "game",
+  "name": "8 Ball Pool",
+  "id": "com.miniclip.eightballpool",
+  "domain": "miniclip.com",
+  "category": "Sports"
+ },
+ {
+  "type": "game",
+  "name": "Hill Climb Racing",
+  "id": "com.fingersoft.hillclimb",
+  "domain": "fingersoft.com",
+  "category": "Racing"
+ },
+ {
+  "type": "game",
+  "name": "Temple Run 2",
+  "id": "com.imangi.templerun2",
+  "domain": "imangistudios.com",
+  "category": "Arcade"
+ },
+ {
+  "type": "game",
+  "name": "My Talking Tom 2",
+  "id": "com.outfit7.mytalkingtom2",
+  "domain": "outfit7.com",
+  "category": "Casual"
+ },
+ {
+  "type": "game",
+  "name": "Among Us",
+  "id": "com.innersloth.spacemafia",
+  "domain": "innersloth.com",
+  "category": "Casual"
+ },
+ {
+  "type": "game",
+  "name": "Chess.com",
+  "id": "com.chess",
+  "domain": "chess.com",
+  "category": "Board"
+ },
+ {
+  "type": "game",
+  "name": "Pokemon GO",
+  "id": "com.nianticlabs.pokemongo",
+  "domain": "pokemongo.com",
+  "category": "Adventure"
  }
 ]

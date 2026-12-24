@@ -109,6 +109,8 @@ body{background:#000}
 #sky i,#sky::before{display:none}
 #sky::after{right:9%;top:12%;width:100px;height:100px;border-radius:50%;transform:none;filter:none;background:radial-gradient(circle at 32% 35%,rgba(150,150,140,.55) 0 9%,transparent 11%),radial-gradient(circle at 62% 58%,rgba(150,150,140,.5) 0 13%,transparent 15%),radial-gradient(circle at 45% 76%,rgba(150,150,140,.45) 0 7%,transparent 9%),radial-gradient(circle at 70% 28%,rgba(150,150,140,.4) 0 6%,transparent 8%),radial-gradient(circle at 40% 40%,#fffef5,#e8e4cf 70%,#c9c5ae);box-shadow:0 0 25px 6px rgba(255,252,220,.55),0 0 80px 30px rgba(200,210,255,.2)}
 #sky canvas{position:absolute;inset:0;width:100%;height:100%}
+#info{margin:0 0 0 auto;border-radius:24px 0 0 24px;background:linear-gradient(170deg,#1b1745,#05070f);border:1px solid rgba(196,181,253,.4)}
+#info .btn{border-radius:14px}
 </style>
 </head>
 <body>
@@ -131,8 +133,9 @@ s.style.animationDelay=-Math.random()*8+"s";s.style.animationDuration=(cls==="sh
 if(cls==="magic"){s.textContent=["✦","✧","•","✨"][i%4];s.style.fontSize=8+Math.random()*18+"px"}sky.append(s)}
 for(let i=0;i<24;i++)spark("magic",i);for(let i=0;i<2;i++)spark("shoot",i)})();
 </script>
-<header><button id="open" aria-label="Open menu">☰</button><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt=""><b>Rocky Chowdhury</b></header>
-<dialog id="menu"><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt=""><h2 style="color:#c2185b">Rocky Chowdhury</h2><div id="links"></div><button id="close">Close</button></dialog>
+<header><button id="open" aria-label="Open menu">☰</button><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt=""><b>Rocky Chowdhury</b><button id="infobtn" aria-label="My info">💌</button></header>
+<dialog id="info"><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt=""><h2>My Info</h2><div id="links"></div><button onclick="this.closest('dialog').close()">Close</button></dialog>
+<dialog id="menu"><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt=""><h2 style="color:#c2185b">Rocky Chowdhury</h2><a class="btn" href="#free" onclick="this.closest('dialog').close()">🎁 Free Apps, No Ads</a><button id="close">Close</button></dialog>
 <!-- ADSTERRA HEADER BANNER -->
 <main><input id="q" type="search" placeholder="Search apps and games" aria-label="Search"><a id="any" class="btn" href="https://play.google.com/store/apps" target="_blank" rel="noopener">🔎 Find any app on Google Play</a><div id="chips"></div><div id="list">Loading...</div><section id="online"><h2>Explore more</h2><div id="more"></div><button id="load">Load more</button></section></main>
 <!-- ADSTERRA FOOTER BANNER -->
@@ -144,6 +147,7 @@ const links=[["Telegram Channel 01","https://t.me/alveeevanroky320bot"],["Telegr
 $("#links").innerHTML=links.map(([n,u])=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${n}</a>`).join("");
 $("#open").onclick=()=>$("#menu").showModal();
 $("#close").onclick=()=>$("#menu").close();
+$("#infobtn").onclick=()=>$("#info").showModal();
 
 let apps=[],saved=[],cat="All";
 try{saved=JSON.parse(localStorage.getItem("saved"))||[]}catch{}
@@ -168,7 +172,7 @@ async function load(q,reset){
 }
 function showMore(){
   const tab=location.hash.slice(1)||"home";
-  $("#online").hidden=tab==="saved";
+  $("#online").hidden=tab==="free"||tab==="saved";
   $("#more").innerHTML=extra.filter(a=>tab==="home"||a.type===tab).map(a=>`<div class="app"><img src="${esc(String(a.icon).replace("512x512","180x180"))}" alt="" loading="lazy"><span><b>${esc(a.name)}</b><small>${esc(a.category)}</small></span><a class="btn" href="${play}search?c=apps&q=${encodeURIComponent(a.name)}" target="_blank" rel="noopener">Install</a></div>`).join("");
 }
 const icon=a=>`<img src="/api/icon?id=${encodeURIComponent(a.id)}" alt="" loading="lazy" decoding="async">`;
@@ -186,10 +190,16 @@ const seen=new IntersectionObserver(items=>items.forEach(async i=>{
 new MutationObserver(()=>document.querySelectorAll("#list [data-r]").forEach(e=>seen.observe(e))).observe($("#list"),{childList:true});
 const rowItem=a=>`<div class="app"><a class="go" href="${link(a)}">${icon(a)}<span><b>${esc(a.name)}</b><small>${esc(a.category)}</small><small data-r="${esc(a.id)}"></small></span></a><a class="btn" href="${install(a)}" target="_blank" rel="noopener">Install</a></div>`;
 const rail=(title,l)=>l.length?`<h2>${esc(title)}</h2><div class="rail">${l.map(a=>`<a class="tile" href="${link(a)}">${icon(a)}<span>${esc(a.name)}</span><small data-r="${esc(a.id)}"></small></a>`).join("")}</div>`:"";
+const free=[["VLC","Video player","https://www.videolan.org/vlc/download-android.html"],["Organic Maps","Offline maps","https://organicmaps.app"],["AntennaPod","Podcasts","https://antennapod.org"],["Open Camera","Camera","https://opencamera.org.uk"],["Signal","Private messenger","https://signal.org/android/apk/"],["Kiwix","Offline Wikipedia","https://kiwix.org"],["Aegis","2-step codes","https://getaegis.app"],["KeePassDX","Password keeper","https://www.keepassdx.com"],["Mindustry","Strategy game","https://mindustrygame.github.io"],["Shattered Pixel Dungeon","Adventure game","https://shatteredpd.com"],["SuperTuxKart","Racing game","https://supertuxkart.net"],["Luanti","Block building game","https://www.luanti.org/downloads/"],["F-Droid","Many more free apps","https://f-droid.org"]];
 function show(){
   showMore();
   const tab=location.hash.slice(1)||"home",q=$("#q").value.trim().toLowerCase();
   document.querySelectorAll("nav a").forEach(n=>n.className=n.hash==="#"+tab?"on":"");
+  if(tab==="free"){
+    $("#chips").innerHTML="";
+    $("#list").innerHTML=`<a class="back" href="#home">← Back</a><h2>Free Apps, No Ads</h2>`+free.filter(a=>a[0].toLowerCase().includes(q)).map(a=>`<div class="app"><span class="go"><span><b>${a[0]}</b><small>${a[1]}</small></span></span><a class="btn" href="${a[2]}" target="_blank" rel="noopener">Download</a></div>`).join("");
+    return;
+  }
   if(tab.startsWith("d/")){
     $("#chips").innerHTML="";
     const a=apps.find(x=>"d/"+encodeURIComponent(x.id)===tab);

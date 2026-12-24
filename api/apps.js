@@ -13,7 +13,7 @@ module.exports = (req, res) => {
 video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1}
 img{width:180px;height:180px;border-radius:50%;object-fit:cover;border:5px solid #ff9ecb;animation:s 6s linear infinite}
 @keyframes s{to{transform:rotate(360deg)}}h1,p{text-shadow:0 2px 8px #000}</style>
-<video id="v" src="${VIDEO}" autoplay loop muted playsinline></video>
+<video id="v" autoplay loop muted playsinline preload="auto"><source src="/bg.mp4" type="video/mp4"><source src="${VIDEO}" type="video/mp4"></video>
 <img src="${LOGO}" alt="Rocky Chowdhury"><h1>Rocky Chowdhury API</h1><p>${apps.length} apps available</p><p id="t">Tap anywhere for sound</p>
 <script>const v=document.getElementById("v"),go=()=>{v.muted=false;v.play().then(()=>t.hidden=true).catch(()=>{v.muted=true;v.play()})};go();addEventListener("click",go)</script>`);
   }

@@ -231,5 +231,23 @@ soundOn();
 addEventListener("click",soundOn,{once:true});
 s.onclick=soundOn;
 </script>
+<dialog id="stores" style="margin:auto auto 0;height:auto;width:min(100vw,480px);border-radius:24px 24px 0 0"></dialog>
+<script>
+// Install button: let the user pick a store that exists on their phone
+addEventListener("click",e=>{
+  const link=e.target.closest("a"),box=document.querySelector("#stores");
+  if(!link||box.contains(link)||!link.href.startsWith("https://play.google.com/store/"))return;
+  const url=new URL(link.href),id=url.searchParams.get("id"),q=url.searchParams.get("q");
+  if(!id&&!q)return;
+  e.preventDefault();
+  const app=typeof apps!=="undefined"&&apps.find(a=>a.id===id);
+  const name=encodeURIComponent(app?app.name:q||id),pkg=encodeURIComponent(id||"");
+  const list=[["📲 My phone's app store",id?`market://details?id=${pkg}`:`market://search?q=${name}`],["▶️ Google Play (web)",link.href]];
+  if(id)list.push(["🔵 V-Appstore (vivo)",`vivomarket://details?id=${pkg}`],["🟣 Galaxy Store (Samsung)",`samsungapps://ProductDetail/${pkg}`],["🟠 GetApps (Xiaomi)",`mimarket://details?id=${pkg}`],["🟢 OPPO / realme App Market",`oppomarket://details?packagename=${pkg}`],["🔴 AppGallery (Huawei)",`appmarket://details?id=${pkg}`]);
+  list.push(["⬇️ APKPure",`https://apkpure.com/search?q=${name}`],["⬇️ Aptoide",`https://en.aptoide.com/search?query=${name}`]);
+  box.innerHTML=`<h2>Choose a store</h2>`+list.map(([n,u])=>`<a class="btn" target="${u.startsWith("https")?"_blank":"_self"}" rel="noopener" href="${u}">${n}</a>`).join("")+`<button onclick="this.closest('dialog').close()">Cancel</button>`;
+  box.showModal();
+});
+</script>
 </body>
 </html>

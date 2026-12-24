@@ -2,12 +2,12 @@
 // Add this file to the SAME repository as the existing store site.
 // The live site and API are always loaded fresh from the network,
 // so any change on the site/API appears in the app automatically.
-const CACHE = "rocky-store-v1";
+const CACHE = "rocky-store-v2";
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE)
-      .then((cache) => cache.addAll(["/", "/manifest.json"]))
+      .then((cache) => cache.addAll(["/", "/manifest.json", "/icon-192.png", "/icon-512.png"]))
       .then(() => self.skipWaiting())
   );
 });

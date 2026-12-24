@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rocky Chowdhury Store</title>
+<meta name="description" content="Rocky Store - Find apps and games. By Rocky Chowdhury.">
 <link rel="icon" href="https://i.imgur.com/v5bWHvm.jpeg">
+<!-- Rocky Store app (installable on Android, iPhone, PC and laptop) -->
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#0b1026">
+<link rel="apple-touch-icon" href="https://i.imgur.com/v5bWHvm.jpeg">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Rocky Store">
 <style>
 *{box-sizing:border-box;margin:0}
 body{font:15px/1.5 Roboto,system-ui,sans-serif;color:#fff;background:#3d0c26;padding:76px 14px 90px}
@@ -258,6 +267,46 @@ addEventListener("click",e=>{
   box.innerHTML=`<h2>Choose a store</h2>`+list.map(([n,u])=>`<a class="btn" target="${u.startsWith("https")?"_blank":"_self"}" rel="noopener" href="${u}">${n}</a>`).join("")+`<button onclick="this.closest('dialog').close()">Cancel</button>`;
   box.showModal();
 });
+</script>
+<!-- Rocky Store app: install button + service worker.
+     The site/API always load fresh, so changes auto-update in the app. -->
+<div id="rockyInstallWrap" style="display:none;position:fixed;right:14px;bottom:132px;z-index:8;align-items:center;gap:6px">
+  <button id="rockyInstallBtn" type="button" style="background:linear-gradient(135deg,#8b5cf6,#3b82f6);font-weight:800;box-shadow:0 10px 26px rgba(0,0,0,.55)">⬇ Install Rocky Store App</button>
+  <button id="rockyInstallClose" type="button" aria-label="Close" style="background:rgba(18,18,48,.92);padding:9px 13px">✕</button>
+</div>
+<script>
+(function(){
+  if ("serviceWorker" in navigator) {
+    addEventListener("load", function(){
+      navigator.serviceWorker.register("/sw.js").catch(function(){});
+    });
+  }
+  var wrap=document.getElementById("rockyInstallWrap"),
+      btn=document.getElementById("rockyInstallBtn"), deferred=null;
+  var standalone=matchMedia("(display-mode: standalone)").matches
+                 || navigator.standalone===true;
+  var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  var dismissed=0;
+  try{dismissed=+localStorage.getItem("rockyInstallDismissed")||0}catch(e){}
+  if (standalone || Date.now()-dismissed < 7*24*60*60*1000) return;
+  if (isIOS) wrap.style.display="flex";
+  addEventListener("beforeinstallprompt",function(e){
+    e.preventDefault(); deferred=e; wrap.style.display="flex";
+  });
+  btn.onclick=function(){
+    if (deferred) {
+      deferred.prompt();
+      deferred.userChoice.then(function(){deferred=null;wrap.style.display="none"});
+    } else if (isIOS) {
+      alert("Install Rocky Store:\n1. Tap the Share button\n2. Tap Add to Home Screen\n3. Tap Add");
+    }
+  };
+  document.getElementById("rockyInstallClose").onclick=function(){
+    wrap.style.display="none";
+    try{localStorage.setItem("rockyInstallDismissed",Date.now())}catch(e){}
+  };
+  addEventListener("appinstalled",function(){wrap.style.display="none"});
+})();
 </script>
 </body>
 </html>

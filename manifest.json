@@ -1,32 +1,90 @@
 {
-  "background_color": "#0b1026",
+  "name": "Rocky Store",
+  "short_name": "Rocky Store",
   "description": "Rocky Store - Find apps and games. By Rocky Chowdhury.",
+  "lang": "en",
+  "dir": "ltr",
+  "id": "/",
+  "start_url": "/?source=pwa",
+  "scope": "/",
   "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#0b1026",
+  "theme_color": "#0b1026",
+  "categories": [
+    "shopping",
+    "entertainment"
+  ],
+  "prefer_related_applications": false,
   "icons": [
     {
-      "purpose": "any",
+      "src": "/icon-192.png",
       "sizes": "192x192",
-      "src": "https://i.imgur.com/v5bWHvm.jpeg",
-      "type": "image/jpeg"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "purpose": "any",
+      "src": "/icon-512.png",
       "sizes": "512x512",
-      "src": "https://i.imgur.com/v5bWHvm.jpeg",
-      "type": "image/jpeg"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "purpose": "maskable",
+      "src": "/icon-512.png",
       "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
       "src": "https://i.imgur.com/v5bWHvm.jpeg",
-      "type": "image/jpeg"
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
     }
   ],
-  "id": "/",
-  "name": "Rocky Store",
-  "orientation": "any",
-  "scope": "/",
-  "short_name": "Rocky Store",
-  "start_url": "/?source=pwa",
-  "theme_color": "#0b1026"
+  "shortcuts": [
+    {
+      "name": "Games",
+      "short_name": "Games",
+      "description": "Open popular games",
+      "url": "/#game",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Apps",
+      "short_name": "Apps",
+      "description": "Open popular apps",
+      "url": "/#app",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Wishlist",
+      "short_name": "Wishlist",
+      "description": "Open your wishlist",
+      "url": "/#saved",
+      "icons": [
+        {
+          "src": "/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
 }

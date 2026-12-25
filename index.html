@@ -235,12 +235,11 @@ body{padding-top:calc(82px + env(safe-area-inset-top))}
 </style>
 </head>
 <body>
-<div id="splash"><div class="splashCard"><div class="logoRing"><img class="splashLogo" src="https://i.imgur.com/v5bWHvm.jpeg" alt="Rocky Store"></div><span class="brand">✨ Rocky Store ✨</span><p>Discover apps and games</p><div class="dots"><i></i><i></i><i></i></div></div></div>
-<audio id="bg" src="https://i.imgur.com/d6zegif.mp4" loop preload="auto"></audio><div id="shade"></div>
+<audio id="bg" src="https://i.imgur.com/d6zegif.mp4" loop preload="none"></audio><div id="shade"></div>
 <div id="sky" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
 <script>
 (()=>{const sky=document.getElementById("sky");
-for(let layer=0;layer<3;layer++){const c=document.createElement("canvas"),x=c.getContext("2d"),r=Math.min(devicePixelRatio||1,2),w=screen.width,h=screen.height;
+for(let layer=0;layer<2;layer++){const c=document.createElement("canvas"),x=c.getContext("2d"),r=1,w=screen.width,h=screen.height;
 c.width=w*r;c.height=h*r;x.scale(r,r);
 for(let i=0;i<(layer?90:420);i++){x.globalAlpha=.35+Math.random()*.65;x.fillStyle=["#fff","#fff","#cfe0ff","#fff1c4"][i%4];x.beginPath();x.arc(Math.random()*w,Math.random()*h,Math.random()*(layer?1.5:.9)+.25,0,7);x.fill()}
 if(layer)c.style.animation="twinkle "+(layer*1.3)+"s ease-in-out infinite alternate";
@@ -257,7 +256,7 @@ for(let i=0;i<24;i++)spark("magic",i);for(let i=0;i<2;i++)spark("shoot",i)})();
 <header><button id="open" aria-label="Open menu">☰</button><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt=""><b><span class="brand">✨ Rocky Store ✨</span><span class="by">by Rocky Chowdhury</span></b><button id="infobtn" aria-label="My info">💌</button></header>
 <dialog id="info"><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt=""><h2>My Info</h2><div id="links"></div><button onclick="this.closest('dialog').close()">Close</button></dialog>
 <dialog id="menu"><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt=""><h2 style="color:#c2185b">Rocky Chowdhury</h2><a class="btn" href="#free" onclick="this.closest('dialog').close()">🎁 Free &amp; Open Source Apps</a><button id="close">Close</button></dialog>
-<main><input id="q" type="search" placeholder="Search apps and games" aria-label="Search"><a id="any" class="btn" href="https://play.google.com/store/apps" target="_blank" rel="noopener">🔎 Find any app on Google Play</a><div id="chips"></div><div id="list">Loading...</div><section id="online"><h2>Explore more</h2><div id="more"></div><button id="load">Load more</button></section><p style="text-align:center;color:#aab3e8;font-size:12px;margin:22px 8px 4px">Rocky Store is an independent app directory by Rocky Chowdhury. It is not affiliated with Google Play. Apps are installed from their official stores.</p></main>
+<main><input id="q" type="search" placeholder="Search apps and games" aria-label="Search"><a id="any" class="btn" href="https://play.google.com/store/apps" target="_blank" rel="noopener">🔎 Find any app on Google Play</a><div id="chips"></div><div id="list">Loading...</div><section id="online"><h2>Explore more</h2><div id="more"></div><button id="load">Load more</button></section><p style="text-align:center;color:#aab3e8;font-size:12px;margin:22px 8px 4px">Rocky Store is an independent app directory by Rocky Chowdhury. It is not affiliated with Google Play. Apps are installed from their official stores.</p><p style="font-size:12px;text-align:center;opacity:.8;margin:24px 8px">Rocky Store is an independent app directory by Rocky Chowdhury. It is not Google Play and is not affiliated with any app shown. It hosts no APK files: every View button opens an official store or website. App names and logos belong to their owners. <a href="/privacy.html" style="color:#c4b5fd">Privacy</a></p></main>
 <button id="sound">🔇 Tap for sound</button>
 <nav><a href="#home">🏠<br>For you</a><a href="#game">🎮<br>Games</a><a href="#app">📱<br>Apps</a><a href="#saved">🔖<br>Wishlist</a></nav>
 <script>
@@ -294,7 +293,7 @@ async function load(q,reset){
 function showMore(){
   const tab=location.hash.slice(1)||"home";
   $("#online").hidden=tab==="free"||tab==="saved";
-  $("#more").innerHTML=extra.filter(a=>tab==="home"||a.type===tab).map(a=>`<div class="app"><a class="go" href="#s/${encodeURIComponent(a.name)}"><img src="${esc(String(a.icon).replace("512x512","180x180"))}" alt="" loading="lazy"><span><b>${esc(a.name)}</b><small>${esc(a.category)}${a.rating?" · "+a.rating+" ★":""}</small></span></a><button class="btn installBtn" data-name="${esc(a.name)}">Install</button></div>`).join("");
+  $("#more").innerHTML=extra.filter(a=>tab==="home"||a.type===tab).map(a=>`<div class="app"><a class="go" href="#s/${encodeURIComponent(a.name)}"><img src="${esc(String(a.icon).replace("512x512","180x180"))}" alt="" loading="lazy"><span><b>${esc(a.name)}</b><small>${esc(a.category)}${a.rating?" · "+a.rating+" ★":""}</small></span></a><button class="btn installBtn" data-name="${esc(a.name)}">View</button></div>`).join("");
 }
 const icon=a=>`<img src="/api/icon?id=${encodeURIComponent(a.id)}" alt="" loading="lazy" decoding="async">`;
 const link=a=>"#d/"+encodeURIComponent(a.id);
@@ -309,7 +308,7 @@ const seen=new IntersectionObserver(items=>items.forEach(async i=>{
   if(d.rating)el.textContent=d.rating+" ★";
 }));
 new MutationObserver(()=>document.querySelectorAll("#list [data-r]").forEach(e=>seen.observe(e))).observe($("#list"),{childList:true});
-const rowItem=a=>`<div class="app"><a class="go" href="${link(a)}">${icon(a)}<span><b>${esc(a.name)}</b><small>${esc(a.category)}</small><small data-r="${esc(a.id)}"></small></span></a><a class="btn" href="${install(a)}" target="_blank" rel="noopener">Install</a></div>`;
+const rowItem=a=>`<div class="app"><a class="go" href="${link(a)}">${icon(a)}<span><b>${esc(a.name)}</b><small>${esc(a.category)}</small><small data-r="${esc(a.id)}"></small></span></a><a class="btn" href="${install(a)}" target="_blank" rel="noopener">View</a></div>`;
 const rail=(title,l)=>l.length?`<h2>${esc(title)}</h2><div class="rail">${l.map(a=>`<a class="tile" href="${link(a)}">${icon(a)}<span>${esc(a.name)}</span><small data-r="${esc(a.id)}"></small></a>`).join("")}</div>`:"";
 const free=[["VLC","Video player","https://www.videolan.org/vlc/download-android.html"],["Organic Maps","Offline maps","https://organicmaps.app"],["AntennaPod","Podcasts","https://antennapod.org"],["Open Camera","Camera","https://opencamera.org.uk"],["Signal","Private messenger","https://signal.org/android/apk/"],["Kiwix","Offline Wikipedia","https://kiwix.org"],["Aegis","2-step codes","https://getaegis.app"],["KeePassDX","Password keeper","https://www.keepassdx.com"],["Mindustry","Strategy game","https://mindustrygame.github.io"],["Shattered Pixel Dungeon","Adventure game","https://shatteredpd.com"],["SuperTuxKart","Racing game","https://supertuxkart.net"],["Luanti","Block building game","https://www.luanti.org/downloads/"],["F-Droid","Many more free apps","https://f-droid.org"]];
 function show(){
@@ -331,12 +330,12 @@ function show(){
     const mb=a.size?Math.round(a.size/1048576)+" MB":"—";
     const reviews=a.reviews?(a.reviews>=1000000?(a.reviews/1000000).toFixed(1)+"M":a.reviews>=1000?Math.round(a.reviews/1000)+"K":a.reviews):"—";
     const installBtn=local
-      ?`<a class="btn big" href="${install(a)}" target="_blank" rel="noopener">Install</a>`
-      :`<button class="btn big installBtn" data-name="${esc(a.name)}" style="width:100%">Install</button>`;
+      ?`<a class="btn big" href="${install(a)}" target="_blank" rel="noopener">View</a>`
+      :`<button class="btn big installBtn" data-name="${esc(a.name)}" style="width:100%">View</button>`;
     const shots=(a.screenshots||[]).length
       ?`<h2>Screenshots</h2><div class="shots">${a.screenshots.map(u=>`<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div>`:"";
     const about=a.description?esc(a.description)
-      :"Tap Install and choose your phone's official app store. If your phone has no Google Play, choose V-Appstore or your phone brand's store. The app will install from that store.";
+      :"Tap View and choose your phone's official app store. If your phone has no Google Play, choose V-Appstore or your phone brand's store. You install it there from that store.";
     const similar=local?rail("Similar",apps.filter(x=>x.category===a.category&&x.id!==a.id))
       :rail("More like this",extra.filter(x=>x.name!==a.name).slice(0,12).map(x=>({id:x.name,name:x.name,icon:x.icon})).map(x=>x));
     $("#list").innerHTML=`<a class="back" href="#home">← Back</a><div class="hero">${img}<div><h1>${esc(a.name)}</h1>${a.developer?`<div class="dev">${esc(a.developer)}</div>`:""}<small>${esc(a.category)}</small></div></div>`
@@ -358,7 +357,7 @@ function show(){
     html=rail("Suggested for you",list.filter((a,i)=>i%5===0))+rail("Popular games",list.filter(a=>a.type==="game"))+rail("Popular apps",list.filter(a=>a.type==="app"))+(list.length?"<h2>All</h2>":"");
   }
   if(q&&list.length){const a=list[0];
-    html=`<a class="go hero" href="${link(a)}">${icon(a)}<span><b>${esc(a.name)}</b><small>${esc(a.category)}</small><small data-r="${esc(a.id)}"></small></span></a><a class="btn big" href="${install(a)}" target="_blank" rel="noopener">Install</a>`;
+    html=`<a class="go hero" href="${link(a)}">${icon(a)}<span><b>${esc(a.name)}</b><small>${esc(a.category)}</small><small data-r="${esc(a.id)}"></small></span></a><a class="btn big" href="${install(a)}" target="_blank" rel="noopener">View</a>`;
     html+=list.slice(1).map(rowItem).join("");
   }else html+=list.map(rowItem).join("");
   $("#chips").hidden=!!q;
@@ -368,7 +367,7 @@ function show(){
 }
 $("#q").oninput=()=>{show();clearTimeout(timer);timer=setTimeout(()=>{const q=$("#q").value.trim();load(q,true)},600)};
 $("#load").onclick=()=>load($("#q").value.trim());
-load();
+$("#load").textContent="Load more";
 $("#chips").onclick=e=>{if(e.target.tagName==="BUTTON"){cat=e.target.textContent;show()}};
 onhashchange=()=>{show();scrollTo(0,0)};
 $("#list").onclick=e=>{const id=e.target.dataset.id;if(!id)return;
@@ -379,7 +378,6 @@ fetch("/api/apps").then(r=>r.json()).then(d=>{apps=d.apps;show()}).catch(()=>$("
 // Browsers allow sound only after a tap
 const v=$("#bg"),s=$("#sound");
 const soundOn=()=>{v.muted=false;v.play().then(()=>s.hidden=true).catch(()=>{})};
-soundOn();
 addEventListener("click",soundOn,{once:true});
 s.onclick=soundOn;
 </script>
@@ -415,7 +413,7 @@ s.onclick=soundOn;
       return ar-br;
     });
     var icons={"Google Play":"▶","V-Appstore":"V","Galaxy Store":"G","GetApps":"Mi","OPPO App Market":"O","AppGallery":"A","My phone's app store":"⬇"};
-    box.innerHTML='<div class="apphead"><img src="'+(iconUrl||("/api/icon?id="+pkg))+'" alt=""><div><h2>'+String(name).replace(/[<>&"]/g,"")+'</h2><p>Install from your official store</p></div></div>'
+    box.innerHTML='<div class="apphead"><img src="'+(iconUrl||("/api/icon?id="+pkg))+'" alt=""><div><h2>'+String(name).replace(/[<>&"]/g,"")+'</h2><p>Opens in your official store</p></div></div>'
       +"<p>Choose your phone's official app store. No Google Play on your phone? Choose V-Appstore or your phone brand's store.</p>"
       +stores.map(function(s){
           var isRec=rec&&s[0].indexOf(rec)===0;
@@ -461,7 +459,7 @@ s.onclick=soundOn;
 <!-- Rocky Store app: install button + service worker.
      The site/API always load fresh, so changes auto-update in the app. -->
 <div id="rockyInstallWrap" style="display:none;position:fixed;right:14px;bottom:132px;z-index:8;align-items:center;gap:6px">
-  <button id="rockyInstallBtn" type="button" style="background:linear-gradient(135deg,#8b5cf6,#3b82f6);font-weight:800;box-shadow:0 10px 26px rgba(0,0,0,.55)">⬇ Install Rocky Store App</button>
+  <button id="rockyInstallBtn" type="button" style="background:linear-gradient(135deg,#8b5cf6,#3b82f6);font-weight:800;box-shadow:0 10px 26px rgba(0,0,0,.55)">＋ Add to Home screen</button>
   <button id="rockyInstallClose" type="button" aria-label="Close" style="background:rgba(18,18,48,.92);padding:9px 13px">✕</button>
 </div>
 <script>

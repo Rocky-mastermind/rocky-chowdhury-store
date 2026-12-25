@@ -233,6 +233,16 @@ body{padding-top:calc(82px + env(safe-area-inset-top))}
 @media(display-mode:standalone){body{padding-top:calc(82px + env(safe-area-inset-top))}header{padding-top:calc(8px + env(safe-area-inset-top))}}
 #q{position:relative;z-index:1;margin-top:2px}
 </style>
+<style id="smooth">
+/* lighter effects for slow phones: same look, much less drawing */
+*{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important}
+#sky *,#sky::before,#sky::after{animation:none!important;filter:none!important}
+#sky::before,#sky i,.shoot{display:none!important}
+#sky .magic{display:none}
+#sky .magic:nth-of-type(-n+8){display:block;animation:magic 6s ease-in-out infinite!important;text-shadow:none}
+.logo{animation:spin 8s linear infinite;box-shadow:none!important;will-change:transform}
+.app{box-shadow:none!important;content-visibility:auto;contain-intrinsic-size:auto 80px}
+</style>
 </head>
 <body>
 <audio id="bg" src="https://i.imgur.com/d6zegif.mp4" loop preload="none"></audio><div id="shade"></div>

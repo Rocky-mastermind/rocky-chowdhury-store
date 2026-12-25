@@ -267,7 +267,7 @@ for(let i=0;i<24;i++)spark("magic",i);for(let i=0;i<2;i++)spark("shoot",i)})();
 <header><button id="open" aria-label="Open menu">☰</button><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt=""><b><span class="brand">✨ Rocky Store ✨</span><span class="by">by Rocky Chowdhury</span></b><button id="infobtn" aria-label="My info">💌</button></header>
 <dialog id="info"><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt=""><h2>My Info</h2><div id="links"></div><button onclick="this.closest('dialog').close()">Close</button></dialog>
 <dialog id="menu"><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt=""><h2 style="color:#c2185b">Rocky Chowdhury</h2><a class="btn" href="#free" onclick="this.closest('dialog').close()">🎁 Free &amp; Open Source Apps</a><button id="close">Close</button></dialog>
-<main><input id="q" type="search" placeholder="Search apps and games" aria-label="Search"><a id="any" class="btn" href="https://play.google.com/store/apps" target="_blank" rel="noopener">🔎 Find any app on Google Play</a><div id="chips"></div><div id="list">Loading...</div><section id="online"><h2>Explore more</h2><div id="more"></div><button id="load">Load more</button></section><p style="text-align:center;color:#aab3e8;font-size:12px;margin:22px 8px 4px">Rocky Store is an independent app directory by Rocky Chowdhury. It is not affiliated with Google Play. Apps are installed from their official stores.</p><p style="font-size:12px;text-align:center;opacity:.8;margin:24px 8px">Rocky Store is an independent app directory by Rocky Chowdhury. It is not Google Play and is not affiliated with any app shown. It hosts no APK files: every View button opens an official store or website. App names and logos belong to their owners. <a href="/privacy.html" style="color:#c4b5fd">Privacy</a></p></main>
+<main><p style="font-size:12px;text-align:center;margin-bottom:10px;opacity:.85">Independent app directory. Not Google Play. No files are downloaded from this site.</p><input id="q" type="search" placeholder="Search apps and games" aria-label="Search"><a id="any" class="btn" href="https://play.google.com/store/apps" target="_blank" rel="noopener">🔎 Find any app on Google Play</a><div id="chips"></div><div id="list">Loading...</div><section id="online"><h2>Explore more</h2><div id="more"></div><button id="load">Load more</button></section><p style="text-align:center;color:#aab3e8;font-size:12px;margin:22px 8px 4px">Rocky Store is an independent app directory by Rocky Chowdhury. It is not affiliated with Google Play. Apps are installed from their official stores.</p><p style="font-size:12px;text-align:center;opacity:.8;margin:24px 8px">Rocky Store is an independent app directory by Rocky Chowdhury. It is not Google Play and is not affiliated with any app shown. It hosts no APK files: every View button opens an official store or website. App names and logos belong to their owners. <a href="/privacy.html" style="color:#c4b5fd">Privacy</a></p></main>
 <button id="sound">🔇 Tap for sound</button>
 <nav><a href="#home">🏠<br>For you</a><a href="#game">🎮<br>Games</a><a href="#app">📱<br>Apps</a><a href="#saved">🔖<br>Wishlist</a></nav>
 <script>
@@ -304,7 +304,7 @@ async function load(q,reset){
 function showMore(){
   const tab=location.hash.slice(1)||"home";
   $("#online").hidden=tab==="free"||tab==="saved";
-  $("#more").innerHTML=extra.filter(a=>tab==="home"||a.type===tab).map(a=>`<div class="app"><a class="go" href="#s/${encodeURIComponent(a.name)}"><img src="${esc(String(a.icon).replace("512x512","180x180"))}" alt="" loading="lazy"><span><b>${esc(a.name)}</b><small>${esc(a.category)}${a.rating?" · "+a.rating+" ★":""}</small></span></a><button class="btn installBtn" data-name="${esc(a.name)}">View</button></div>`).join("");
+  $("#more").innerHTML=extra.filter(a=>tab==="home"||a.type===tab).map(a=>`<div class="app"><a class="go" href="#s/${encodeURIComponent(a.name)}"><img src="${esc(String(a.icon).replace("512x512","180x180"))}" alt="" loading="lazy"><span><b>${esc(a.name)}</b><small>${esc(a.category)}${a.rating?" · "+a.rating+" ★":""}</small></span></a><a class="btn" href="${play}search?c=apps&q=${encodeURIComponent(a.name)}" target="_blank" rel="noopener">View</a></div>`).join("");
 }
 const icon=a=>`<img src="/api/icon?id=${encodeURIComponent(a.id)}" alt="" loading="lazy" decoding="async">`;
 const link=a=>"#d/"+encodeURIComponent(a.id);
@@ -342,11 +342,11 @@ function show(){
     const reviews=a.reviews?(a.reviews>=1000000?(a.reviews/1000000).toFixed(1)+"M":a.reviews>=1000?Math.round(a.reviews/1000)+"K":a.reviews):"—";
     const installBtn=local
       ?`<a class="btn big" href="${install(a)}" target="_blank" rel="noopener">View</a>`
-      :`<button class="btn big installBtn" data-name="${esc(a.name)}" style="width:100%">View</button>`;
+      :`<a class="btn big" href="${play}search?c=apps&q=${encodeURIComponent(a.name)}" target="_blank" rel="noopener">View on Google Play</a>`;
     const shots=(a.screenshots||[]).length
       ?`<h2>Screenshots</h2><div class="shots">${a.screenshots.map(u=>`<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div>`:"";
     const about=a.description?esc(a.description)
-      :"Tap View and choose your phone's official app store. If your phone has no Google Play, choose V-Appstore or your phone brand's store. You install it there from that store.";
+      :"Tap View to see this app on Google Play.";
     const similar=local?rail("Similar",apps.filter(x=>x.category===a.category&&x.id!==a.id))
       :rail("More like this",extra.filter(x=>x.name!==a.name).slice(0,12).map(x=>({id:x.name,name:x.name,icon:x.icon})).map(x=>x));
     $("#list").innerHTML=`<a class="back" href="#home">← Back</a><div class="hero">${img}<div><h1>${esc(a.name)}</h1>${a.developer?`<div class="dev">${esc(a.developer)}</div>`:""}<small>${esc(a.category)}</small></div></div>`
@@ -392,124 +392,6 @@ const soundOn=()=>{v.muted=false;v.play().then(()=>s.hidden=true).catch(()=>{})}
 addEventListener("click",soundOn,{once:true});
 s.onclick=soundOn;
 </script>
-<!-- Official store chooser: works on phones with or without Google Play.
-     Tap Install -> choose your phone's store -> that store opens -> install there. -->
-<dialog id="stores" aria-label="Choose your app store"></dialog>
-<script>
-(function(){
-  var box=document.getElementById("stores");
-  function brandStore(ua){
-    ua=ua.toLowerCase();
-    if(ua.indexOf("vivo")>-1) return "V-Appstore";
-    if(ua.indexOf("samsung")>-1||/sm-[a-z0-9]/.test(ua)) return "Galaxy Store";
-    if(ua.indexOf("xiaomi")>-1||ua.indexOf("redmi")>-1||ua.indexOf("poco")>-1) return "GetApps";
-    if(ua.indexOf("oppo")>-1||ua.indexOf("realme")>-1) return "OPPO App Market";
-    if(ua.indexOf("huawei")>-1||ua.indexOf("honor")>-1) return "AppGallery";
-    return "";
-  }
-  window.rockyStores=function(id,name,iconUrl){
-    var pkg=encodeURIComponent(id);
-    var stores=[
-      ["Google Play","https://play.google.com/store/apps/details?id="+pkg,true],
-      ["V-Appstore (vivo)","vivomarket://details?id="+pkg,false],
-      ["Galaxy Store (Samsung)","samsungapps://ProductDetail/"+pkg,false],
-      ["GetApps (Xiaomi)","mimarket://details?id="+pkg,false],
-      ["OPPO App Market (OPPO / realme)","oppomarket://details?packagename="+pkg,false],
-      ["AppGallery (Huawei / HONOR)","appmarket://details?id="+pkg,false],
-      ["My phone's app store","market://details?id="+pkg,false]
-    ];
-    var rec=brandStore(navigator.userAgent);
-    stores.sort(function(a,b){
-      var ar=a[0].indexOf(rec)===0?0:1, br=b[0].indexOf(rec)===0?0:1;
-      return ar-br;
-    });
-    var icons={"Google Play":"▶","V-Appstore":"V","Galaxy Store":"G","GetApps":"Mi","OPPO App Market":"O","AppGallery":"A","My phone's app store":"⬇"};
-    box.innerHTML='<div class="apphead"><img src="'+(iconUrl||("/api/icon?id="+pkg))+'" alt=""><div><h2>'+String(name).replace(/[<>&"]/g,"")+'</h2><p>Opens in your official store</p></div></div>'
-      +"<p>Choose your phone's official app store. No Google Play on your phone? Choose V-Appstore or your phone brand's store.</p>"
-      +stores.map(function(s){
-          var isRec=rec&&s[0].indexOf(rec)===0;
-          var key=Object.keys(icons).find(function(k){return s[0].indexOf(k)===0})||"⬇";
-          return '<a class="btn'+(isRec?' rec':'')+'" href="'+s[1]+'"'
-            +(s[2]?' target="_blank" rel="noopener"':'')
-            +'><span class="sicon">'+icons[key]+'</span><span>'+s[0]+'</span>'+(isRec?'<span class="badge">★ For your phone</span>':'')+'</a>';
-        }).join("")
-      +'<button type="button" onclick="this.closest(\'dialog\').close()">Cancel</button>';
-    if(typeof box.showModal==="function") box.showModal();
-    else location.href="https://play.google.com/store/apps/details?id="+pkg;
-  };
-  document.addEventListener("click",function(e){
-    var btn=e.target.closest(".installBtn");
-    if(btn){
-      var name=btn.dataset.name, old=btn.textContent;
-      btn.disabled=true; btn.textContent="Loading...";
-      fetch("/api/resolve?name="+encodeURIComponent(name))
-        .then(function(r){return r.json()})
-        .then(function(d){
-          btn.disabled=false; btn.textContent=old;
-          var found=(typeof extra!=="undefined")?extra.find(function(a){return a.name===name}):null;
-          if(d.id) window.rockyStores(d.id,name,found?found.icon:null);
-          else location.href="https://play.google.com/store/search?c=apps&q="+encodeURIComponent(name);
-        })
-        .catch(function(){
-          btn.disabled=false; btn.textContent=old;
-          location.href="https://play.google.com/store/search?c=apps&q="+encodeURIComponent(name);
-        });
-      return;
-    }
-    var link=e.target.closest("a");
-    if(!link||box.contains(link)) return;
-    if(link.href.indexOf("https://play.google.com/store/apps/details")!==0) return;
-    var id=new URL(link.href).searchParams.get("id");
-    if(!id) return;
-    e.preventDefault();
-    var app=(typeof apps!=="undefined")?apps.find(function(a){return a.id===id}):null;
-    window.rockyStores(id,app?app.name:id,null);
-  });
-})();
-</script>
-<!-- Rocky Store app: install button + service worker.
-     The site/API always load fresh, so changes auto-update in the app. -->
-<div id="rockyInstallWrap" style="display:none;position:fixed;right:14px;bottom:132px;z-index:8;align-items:center;gap:6px">
-  <button id="rockyInstallBtn" type="button" style="background:linear-gradient(135deg,#8b5cf6,#3b82f6);font-weight:800;box-shadow:0 10px 26px rgba(0,0,0,.55)">＋ Add to Home screen</button>
-  <button id="rockyInstallClose" type="button" aria-label="Close" style="background:rgba(18,18,48,.92);padding:9px 13px">✕</button>
-</div>
-<script>
-(function(){
-  if ("serviceWorker" in navigator) {
-    addEventListener("load", function(){
-      navigator.serviceWorker.register("/sw.js").catch(function(){});
-    });
-  }
-  var wrap=document.getElementById("rockyInstallWrap"),
-      btn=document.getElementById("rockyInstallBtn"), deferred=null;
-  var standalone=matchMedia("(display-mode: standalone)").matches
-                 || navigator.standalone===true;
-  var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
-  var dismissed=0;
-  try{dismissed=+localStorage.getItem("rockyInstallDismissed")||0}catch(e){}
-  if (standalone || navigator.userAgent.indexOf("RockyStoreApp")>-1 || Date.now()-dismissed < 7*24*60*60*1000) return;
-  // Always show the button, even if the browser does not fire its own
-  // install prompt, so every visitor can download the app.
-  wrap.style.display="flex";
-  addEventListener("beforeinstallprompt",function(e){
-    e.preventDefault(); deferred=e; wrap.style.display="flex";
-  });
-  btn.onclick=function(){
-    if (deferred) {
-      deferred.prompt();
-      deferred.userChoice.then(function(){deferred=null;wrap.style.display="none"});
-    } else if (isIOS) {
-      alert("Install Rocky Store:\n1. Tap the Share button\n2. Tap Add to Home Screen\n3. Tap Add");
-    } else {
-      alert("Install Rocky Store:\n1. Tap the browser menu (⋮)\n2. Tap Install app / Add to Home screen\n3. Tap Install / Add");
-    }
-  };
-  document.getElementById("rockyInstallClose").onclick=function(){
-    wrap.style.display="none";
-    try{localStorage.setItem("rockyInstallDismissed",Date.now())}catch(e){}
-  };
-  addEventListener("appinstalled",function(){wrap.style.display="none"});
-})();
-</script>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
 </body>
 </html>

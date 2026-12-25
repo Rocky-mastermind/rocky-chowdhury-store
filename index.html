@@ -14,6 +14,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Rocky Store">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0}
 body{font:15px/1.5 Roboto,system-ui,sans-serif;color:#fff;background:#3d0c26;padding:76px 14px 90px}
@@ -25,7 +28,7 @@ header b{flex:1;font:700 19px cursive}
 nav{bottom:0;padding-bottom:env(safe-area-inset-bottom)}
 nav a{flex:1;text-align:center;padding:14px 0;color:#fff;text-decoration:none}
 nav a.on{background:#ff6fae;font-weight:700}
-.logo{width:46px;height:46px;border-radius:50%;object-fit:cover;border:3px solid #ff9ecb;box-shadow:0 0 14px #ff6fae;animation:spin 6s linear infinite}
+.logo{width:46px;height:46px;border-radius:50%;object-fit:cover;border:3px solid #ff9ecb;box-shadow:0 0 14px #ff6fae}
 @keyframes spin{to{transform:rotate(360deg)}}
 button,.btn,input{font:inherit;color:#fff;background:#d81b72;border:0;border-radius:99px;padding:9px 18px;text-decoration:none;cursor:pointer}
 input{width:100%;background:#fff;color:#4a1330;margin-bottom:12px}
@@ -147,10 +150,81 @@ header .by{display:block;font:600 10px Roboto,sans-serif;color:#c4b5fd;letter-sp
 .about{white-space:pre-line;color:#d8dbff}
 .dev{color:#7dd3fc;font-weight:600}
 #stores .badge{margin-left:auto;background:#ffd54d;color:#17163a;font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px}
+
+/* ===== Rocky Store Premium Cutie Theme ===== */
+body{font-family:Nunito,Roboto,system-ui,sans-serif;letter-spacing:.2px}
+h2,.hero h1,#stores h2,dialog h2{font-family:"Baloo 2",Nunito,sans-serif;letter-spacing:.4px}
+h2{font-size:21px;font-weight:800;background:linear-gradient(90deg,#fff,#ffd6f2,#b8c6ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;background:linear-gradient(90deg,#fff7ad,#ffb3d9,#c4b5fd,#8be9ff,#fff7ad);background-size:220% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite;filter:drop-shadow(0 2px 8px rgba(255,150,220,.45))}
+@keyframes shine{to{background-position:220% center}}
+header .brand{font-size:24px}
+header .by{color:#ffd6f2;letter-spacing:2.5px}
+/* Logo: no more fast spinning - soft premium glow ring, gentle float */
+.logo{animation:floaty 3.6s ease-in-out infinite;border:3px solid rgba(255,255,255,.9);box-shadow:0 0 0 3px rgba(255,179,217,.55),0 0 22px rgba(196,181,253,.85),0 8px 18px rgba(0,0,0,.35)}
+@keyframes floaty{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-3px) rotate(2deg)}}
+header{border-bottom:1px solid rgba(255,255,255,.16);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+header button{border-radius:16px;background:linear-gradient(135deg,rgba(255,179,217,.35),rgba(139,92,246,.45));border:1px solid rgba(255,255,255,.35)}
+/* Splash: logo in a glowing ring with slow premium spin ring only */
+#splash{background:radial-gradient(circle at 50% 38%,#2b1b5e 0,#120a33 45%,#05070f 100%);animation:bye .6s 1.7s forwards}
+.splashCard{text-align:center;padding:34px 30px;border-radius:36px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.18);box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.25);backdrop-filter:blur(12px)}
+.logoRing{position:relative;width:148px;height:148px;margin:0 auto;display:grid;place-items:center}
+.logoRing::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,#ffd54d,#ff8fc7,#a78bfa,#67e8f9,#ffd54d);animation:ringspin 7s linear infinite;filter:drop-shadow(0 0 18px rgba(255,143,199,.8))}
+.logoRing::after{content:"✨";position:absolute;right:2px;top:8px;font-size:24px;animation:floaty 2.4s ease-in-out infinite}
+@keyframes ringspin{to{transform:rotate(360deg)}}
+.splashLogo{position:relative;z-index:1;width:132px;height:132px;border-radius:50%;object-fit:cover;border:5px solid #fff;box-shadow:0 14px 34px rgba(0,0,0,.5);animation:floaty 3.6s ease-in-out infinite}
+#splash .brand{display:block;font-size:44px;margin-top:16px}
+#splash p{color:#ffd6f2;letter-spacing:3.5px;text-transform:uppercase;font-size:11px;font-weight:800;margin-top:4px}
+.dots{display:flex;gap:7px;justify-content:center;margin-top:18px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#ffb3d9;animation:bounce 1s ease-in-out infinite}
+.dots i:nth-child(2){background:#c4b5fd;animation-delay:.15s}
+.dots i:nth-child(3){background:#8be9ff;animation-delay:.3s}
+@keyframes bounce{0%,100%{transform:translateY(0);opacity:.6}50%{transform:translateY(-7px);opacity:1}}
+/* Search + chips */
+#q{border-radius:99px;padding:15px 22px;font-weight:800;color:#3b1454;box-shadow:0 10px 26px rgba(0,0,0,.35),inset 0 0 0 2px rgba(255,179,217,.65);outline:none}
+#q::placeholder{color:#9a7bb8}
+#chips button{border-radius:99px;font-weight:900;padding:9px 18px}
+#chips button.on{background:linear-gradient(135deg,#ffd6f2,#c4b5fd);color:#3b1454;box-shadow:0 8px 20px rgba(196,181,253,.5)}
+#any{border-radius:20px;padding:14px;font-family:"Baloo 2",Nunito,sans-serif;font-size:17px;background:linear-gradient(135deg,#ff8fc7,#a78bfa,#38bdf8);box-shadow:0 14px 30px rgba(167,139,250,.5)}
+/* App cards */
+.app{border-radius:24px;padding:14px;background:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,214,242,.07));border:1px solid rgba(255,255,255,.22);box-shadow:0 12px 28px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.22);margin-bottom:12px}
+.app img{border-radius:18px;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.go b{font-family:"Baloo 2",Nunito,sans-serif;font-size:17px;font-weight:700}
+.go small,.tile small{color:#d9c8ff;font-weight:700}
+.tile{font-weight:800}
+.tile img{border-radius:24px;border:2px solid rgba(255,255,255,.35);box-shadow:0 12px 24px rgba(0,0,0,.4)}
+/* Buttons */
+button,.btn{font-family:"Baloo 2",Nunito,sans-serif;font-weight:800;border-radius:99px}
+.app .btn,.installBtn{background:linear-gradient(135deg,#34d399,#22c55e);box-shadow:0 10px 22px rgba(34,197,94,.45);padding:10px 22px}
+.btn.big{border-radius:20px;padding:15px;font-size:19px;background:linear-gradient(135deg,#34d399,#16a34a);box-shadow:0 16px 34px rgba(34,197,94,.5)}
+#load{padding:13px 30px;background:linear-gradient(135deg,#ff8fc7,#a78bfa)}
+.heart{font-family:Nunito,sans-serif;font-weight:900}
+/* Bottom nav */
+nav{margin:0 12px calc(10px + env(safe-area-inset-bottom));border-radius:28px;border:1px solid rgba(255,255,255,.22);box-shadow:0 18px 40px rgba(0,0,0,.5);overflow:hidden}
+nav a{font-weight:900;color:#e9e4ff}
+nav a.on{background:linear-gradient(135deg,rgba(255,143,199,.85),rgba(167,139,250,.85));color:#fff;border-radius:22px;margin:5px}
+/* Detail page */
+.hero{border-radius:30px;background:linear-gradient(150deg,rgba(255,143,199,.28),rgba(167,139,250,.22),rgba(56,189,248,.16));border:1px solid rgba(255,255,255,.3);box-shadow:0 20px 44px rgba(0,0,0,.4)}
+.hero img{border-radius:26px;border:3px solid rgba(255,255,255,.8);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.hero h1{font-size:27px}
+.dev{color:#8be9ff}
+.stats div{border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border-color:rgba(255,255,255,.25)}
+.stats b{font-family:"Baloo 2",Nunito,sans-serif}
+.shots img{border-radius:24px;border:2px solid rgba(255,255,255,.35);box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.about{color:#ece9ff;font-weight:600}
+.back{font-weight:900;color:#ffb3d9}
+/* Dialogs + store sheet */
+dialog{border-radius:0 32px 32px 0}
+#info{border-radius:32px 0 0 32px}
+#stores{border-radius:32px 32px 0 0;background:linear-gradient(170deg,#2b1b5e,#0a0620);border-color:rgba(255,179,217,.5)}
+#stores a.btn{border-radius:20px;padding:15px 16px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.06));border:1px solid rgba(255,255,255,.25)}
+#stores .sicon{border-radius:14px}
+#stores .badge{background:linear-gradient(135deg,#ffe082,#ffb300)}
+#sound{border-radius:99px;background:linear-gradient(135deg,#ff8fc7,#a78bfa);font-weight:900;bottom:96px}
+#rockyInstallBtn{border-radius:99px!important}
 </style>
 </head>
 <body>
-<div id="splash"><div><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt="Rocky Store"><span class="brand">Rocky Store</span><p>Discover apps and games</p></div></div>
+<div id="splash"><div class="splashCard"><div class="logoRing"><img class="splashLogo" src="https://i.imgur.com/v5bWHvm.jpeg" alt="Rocky Store"></div><span class="brand">✨ Rocky Store ✨</span><p>Discover apps and games</p><div class="dots"><i></i><i></i><i></i></div></div></div>
 <audio id="bg" src="https://i.imgur.com/d6zegif.mp4" loop preload="auto"></audio><div id="shade"></div>
 <div id="sky" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
 <script>
@@ -169,7 +243,7 @@ s.style.animationDelay=-Math.random()*8+"s";s.style.animationDuration=(cls==="sh
 if(cls==="magic"){s.textContent=["✦","✧","•","✨"][i%4];s.style.fontSize=8+Math.random()*18+"px"}sky.append(s)}
 for(let i=0;i<24;i++)spark("magic",i);for(let i=0;i<2;i++)spark("shoot",i)})();
 </script>
-<header><button id="open" aria-label="Open menu">☰</button><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt=""><b><span class="brand">Rocky Store</span><span class="by">by Rocky Chowdhury</span></b><button id="infobtn" aria-label="My info">💌</button></header>
+<header><button id="open" aria-label="Open menu">☰</button><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt=""><b><span class="brand">✨ Rocky Store ✨</span><span class="by">by Rocky Chowdhury</span></b><button id="infobtn" aria-label="My info">💌</button></header>
 <dialog id="info"><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt=""><h2>My Info</h2><div id="links"></div><button onclick="this.closest('dialog').close()">Close</button></dialog>
 <dialog id="menu"><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt=""><h2 style="color:#c2185b">Rocky Chowdhury</h2><a class="btn" href="#free" onclick="this.closest('dialog').close()">🎁 Free &amp; Open Source Apps</a><button id="close">Close</button></dialog>
 <main><input id="q" type="search" placeholder="Search apps and games" aria-label="Search"><a id="any" class="btn" href="https://play.google.com/store/apps" target="_blank" rel="noopener">🔎 Find any app on Google Play</a><div id="chips"></div><div id="list">Loading...</div><section id="online"><h2>Explore more</h2><div id="more"></div><button id="load">Load more</button></section><p style="text-align:center;color:#aab3e8;font-size:12px;margin:22px 8px 4px">Rocky Store is an independent app directory by Rocky Chowdhury. It is not affiliated with Google Play. Apps are installed from their official stores.</p></main>

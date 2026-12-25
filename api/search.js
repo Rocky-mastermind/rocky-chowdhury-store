@@ -1,4 +1,6 @@
 // Free app catalog (Apple iTunes Search API, no key needed)
+// Returns full Play-Store-style details: icon, developer, rating,
+// reviews, size, age, description and screenshots.
 module.exports = async (req, res) => {
   const q = String(req.query.q || "games").slice(0, 50);
   try {
@@ -12,6 +14,13 @@ module.exports = async (req, res) => {
         icon: a.artworkUrl512,
         category: a.primaryGenreName,
         type: (a.genres || []).includes("Games") ? "game" : "app",
+        developer: a.artistName || "",
+        rating: a.averageUserRating ? Number(a.averageUserRating).toFixed(1) : null,
+        reviews: a.userRatingCount || 0,
+        size: Number(a.fileSizeBytes) || 0,
+        age: a.contentAdvisoryRating || "Everyone",
+        description: a.description || "",
+        screenshots: (a.screenshotUrls || []).slice(0, 8),
       })),
     });
   } catch (e) {

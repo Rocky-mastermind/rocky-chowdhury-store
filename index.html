@@ -127,10 +127,23 @@ body{background:#000}
 #stores .btn{display:block;width:100%;margin-top:9px;text-align:center}
 #stores .rec{outline:2px solid #ffd54d}
 #stores button{display:block;width:100%;margin-top:9px;background:rgba(255,255,255,.12)}
+.brand{font:800 22px Georgia,serif;letter-spacing:.5px;background:linear-gradient(90deg,#fff,#ffd54d,#f9a8d4,#a5b4fc);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none}
+header .by{display:block;font:600 10px Roboto,sans-serif;color:#c4b5fd;letter-spacing:2px;text-transform:uppercase}
+#splash{text-align:center}
+#splash .brand{display:block;font-size:40px;margin-top:14px}
+#splash p{color:#aab3e8;letter-spacing:3px;text-transform:uppercase;font-size:11px;margin-top:6px}
+.hero{background:linear-gradient(160deg,rgba(139,92,246,.28),rgba(59,130,246,.12));border:1px solid rgba(196,181,253,.4);border-radius:22px;padding:18px}
+.hero h1{background:linear-gradient(90deg,#fff,#ffd54d,#f9a8d4);-webkit-background-clip:text;background-clip:text;color:transparent}
+#stores .apphead{display:flex;gap:14px;align-items:center;margin-bottom:8px}
+#stores .apphead img{width:64px;height:64px;border-radius:16px;background:#fff}
+#stores .apphead h2{margin:0}
+#stores a.btn{display:flex;align-items:center;gap:12px;text-align:left;border-radius:16px;padding:13px 16px}
+#stores .sicon{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-content:center;background:rgba(255,255,255,.92);color:#17163a;font-weight:800}
+#stores .badge{margin-left:auto;background:#ffd54d;color:#17163a;font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px}
 </style>
 </head>
 <body>
-<div id="splash"><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt="Rocky Chowdhury"></div>
+<div id="splash"><div><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt="Rocky Store"><span class="brand">Rocky Store</span><p>Discover apps and games</p></div></div>
 <audio id="bg" src="https://i.imgur.com/d6zegif.mp4" loop preload="auto"></audio><div id="shade"></div>
 <div id="sky" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
 <script>
@@ -149,7 +162,7 @@ s.style.animationDelay=-Math.random()*8+"s";s.style.animationDuration=(cls==="sh
 if(cls==="magic"){s.textContent=["✦","✧","•","✨"][i%4];s.style.fontSize=8+Math.random()*18+"px"}sky.append(s)}
 for(let i=0;i<24;i++)spark("magic",i);for(let i=0;i<2;i++)spark("shoot",i)})();
 </script>
-<header><button id="open" aria-label="Open menu">☰</button><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt=""><b>Rocky Chowdhury</b><button id="infobtn" aria-label="My info">💌</button></header>
+<header><button id="open" aria-label="Open menu">☰</button><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt=""><b><span class="brand">Rocky Store</span><span class="by">by Rocky Chowdhury</span></b><button id="infobtn" aria-label="My info">💌</button></header>
 <dialog id="info"><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt=""><h2>My Info</h2><div id="links"></div><button onclick="this.closest('dialog').close()">Close</button></dialog>
 <dialog id="menu"><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt=""><h2 style="color:#c2185b">Rocky Chowdhury</h2><a class="btn" href="#free" onclick="this.closest('dialog').close()">🎁 Free &amp; Open Source Apps</a><button id="close">Close</button></dialog>
 <main><input id="q" type="search" placeholder="Search apps and games" aria-label="Search"><a id="any" class="btn" href="https://play.google.com/store/apps" target="_blank" rel="noopener">🔎 Find any app on Google Play</a><div id="chips"></div><div id="list">Loading...</div><section id="online"><h2>Explore more</h2><div id="more"></div><button id="load">Load more</button></section><p style="text-align:center;color:#aab3e8;font-size:12px;margin:22px 8px 4px">Rocky Store is an independent app directory by Rocky Chowdhury. It is not affiliated with Google Play. Apps are installed from their official stores.</p></main>
@@ -293,13 +306,15 @@ s.onclick=soundOn;
       var ar=a[0].indexOf(rec)===0?0:1, br=b[0].indexOf(rec)===0?0:1;
       return ar-br;
     });
-    box.innerHTML="<h2>Get "+name.replace(/[<>&"]/g,"")+"</h2>"
+    var icons={"Google Play":"▶","V-Appstore":"V","Galaxy Store":"G","GetApps":"Mi","OPPO App Market":"O","AppGallery":"A","My phone's app store":"⬇"};
+    box.innerHTML='<div class="apphead"><img src="/api/icon?id='+pkg+'" alt=""><div><h2>'+name.replace(/[<>&"]/g,"")+'</h2><p>Install from your official store</p></div></div>'
       +"<p>Choose your phone's official app store. No Google Play on your phone? Choose V-Appstore or your phone brand's store.</p>"
       +stores.map(function(s){
           var isRec=rec&&s[0].indexOf(rec)===0;
+          var key=Object.keys(icons).find(function(k){return s[0].indexOf(k)===0})||"⬇";
           return '<a class="btn'+(isRec?' rec':'')+'" href="'+s[1]+'"'
             +(s[2]?' target="_blank" rel="noopener"':'')
-            +'>'+s[0]+(isRec?' ★ Recommended for your phone':'')+'</a>';
+            +'><span class="sicon">'+icons[key]+'</span><span>'+s[0]+'</span>'+(isRec?'<span class="badge">★ For your phone</span>':'')+'</a>';
         }).join("")
       +'<button type="button" onclick="this.closest(\'dialog\').close()">Cancel</button>';
     if(typeof box.showModal==="function") box.showModal();

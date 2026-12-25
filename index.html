@@ -139,6 +139,13 @@ header .by{display:block;font:600 10px Roboto,sans-serif;color:#c4b5fd;letter-sp
 #stores .apphead h2{margin:0}
 #stores a.btn{display:flex;align-items:center;gap:12px;text-align:left;border-radius:16px;padding:13px 16px}
 #stores .sicon{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-content:center;background:rgba(255,255,255,.92);color:#17163a;font-weight:800}
+.stats{display:flex;gap:8px;margin:14px 0}
+.stats div{flex:1;text-align:center;background:rgba(255,255,255,.08);border:1px solid rgba(196,181,253,.35);border-radius:16px;padding:10px 4px}
+.stats b{display:block;font-size:16px}.stats small{color:#aab3e8}
+.shots{display:flex;gap:10px;overflow-x:auto;padding-bottom:10px}
+.shots img{flex:none;height:340px;border-radius:18px;background:#fff}
+.about{white-space:pre-line;color:#d8dbff}
+.dev{color:#7dd3fc;font-weight:600}
 #stores .badge{margin-left:auto;background:#ffd54d;color:#17163a;font-size:11px;font-weight:800;border-radius:99px;padding:3px 9px}
 </style>
 </head>
@@ -180,7 +187,8 @@ let apps=[],saved=[],cat="All";
 try{saved=JSON.parse(localStorage.getItem("saved"))||[]}catch{}
 const esc=v=>String(v).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const play="https://play.google.com/store/";
-let extra=[],turn=0,busy=0,timer;
+let extra=[];try{extra=JSON.parse(sessionStorage.getItem("rockyExtra"))||[]}catch{}
+let turn=0,busy=0,timer;
 const terms=["games","social","video","music","photo","education","shopping","tools","finance","travel","health","racing","puzzle","action","news","food","sports","kids"];
 async function load(q,reset){
   const id=++busy,term=q||terms[turn++%terms.length];
@@ -193,6 +201,7 @@ async function load(q,reset){
     if(id!==busy)return;
     const seen=new Set(extra.map(a=>a.name));
     extra.push(...d.apps.filter(a=>!seen.has(a.name)));
+    try{sessionStorage.setItem("rockyExtra",JSON.stringify(extra))}catch{}
     $("#load").textContent="Load more";
   }catch{if(id===busy)$("#load").textContent="Try again"}
   showMore();
@@ -200,7 +209,7 @@ async function load(q,reset){
 function showMore(){
   const tab=location.hash.slice(1)||"home";
   $("#online").hidden=tab==="free"||tab==="saved";
-  $("#more").innerHTML=extra.filter(a=>tab==="home"||a.type===tab).map(a=>`<div class="app"><img src="${esc(String(a.icon).replace("512x512","180x180"))}" alt="" loading="lazy"><span><b>${esc(a.name)}</b><small>${esc(a.category)}</small></span><a class="btn" href="${play}search?c=apps&q=${encodeURIComponent(a.name)}" target="_blank" rel="noopener">Get</a></div>`).join("");
+  $("#more").innerHTML=extra.filter(a=>tab==="home"||a.type===tab).map(a=>`<div class="app"><a class="go" href="#s/${encodeURIComponent(a.name)}"><img src="${esc(String(a.icon).replace("512x512","180x180"))}" alt="" loading="lazy"><span><b>${esc(a.name)}</b><small>${esc(a.category)}${a.rating?" · "+a.rating+" ★":""}</small></span></a><button class="btn installBtn" data-name="${esc(a.name)}">Install</button></div>`).join("");
 }
 const icon=a=>`<img src="/api/icon?id=${encodeURIComponent(a.id)}" alt="" loading="lazy" decoding="async">`;
 const link=a=>"#d/"+encodeURIComponent(a.id);
@@ -215,7 +224,7 @@ const seen=new IntersectionObserver(items=>items.forEach(async i=>{
   if(d.rating)el.textContent=d.rating+" ★";
 }));
 new MutationObserver(()=>document.querySelectorAll("#list [data-r]").forEach(e=>seen.observe(e))).observe($("#list"),{childList:true});
-const rowItem=a=>`<div class="app"><a class="go" href="${link(a)}">${icon(a)}<span><b>${esc(a.name)}</b><small>${esc(a.category)}</small><small data-r="${esc(a.id)}"></small></span></a><a class="btn" href="${install(a)}" target="_blank" rel="noopener">Get</a></div>`;
+const rowItem=a=>`<div class="app"><a class="go" href="${link(a)}">${icon(a)}<span><b>${esc(a.name)}</b><small>${esc(a.category)}</small><small data-r="${esc(a.id)}"></small></span></a><a class="btn" href="${install(a)}" target="_blank" rel="noopener">Install</a></div>`;
 const rail=(title,l)=>l.length?`<h2>${esc(title)}</h2><div class="rail">${l.map(a=>`<a class="tile" href="${link(a)}">${icon(a)}<span>${esc(a.name)}</span><small data-r="${esc(a.id)}"></small></a>`).join("")}</div>`:"";
 const free=[["VLC","Video player","https://www.videolan.org/vlc/download-android.html"],["Organic Maps","Offline maps","https://organicmaps.app"],["AntennaPod","Podcasts","https://antennapod.org"],["Open Camera","Camera","https://opencamera.org.uk"],["Signal","Private messenger","https://signal.org/android/apk/"],["Kiwix","Offline Wikipedia","https://kiwix.org"],["Aegis","2-step codes","https://getaegis.app"],["KeePassDX","Password keeper","https://www.keepassdx.com"],["Mindustry","Strategy game","https://mindustrygame.github.io"],["Shattered Pixel Dungeon","Adventure game","https://shatteredpd.com"],["SuperTuxKart","Racing game","https://supertuxkart.net"],["Luanti","Block building game","https://www.luanti.org/downloads/"],["F-Droid","Many more free apps","https://f-droid.org"]];
 function show(){
@@ -227,10 +236,31 @@ function show(){
     $("#list").innerHTML=`<a class="back" href="#home">← Back</a><h2>Free &amp; Open Source Apps</h2>`+free.filter(a=>a[0].toLowerCase().includes(q)).map(a=>`<div class="app"><span class="go"><span><b>${a[0]}</b><small>${a[1]}</small></span></span><a class="btn" href="${a[2]}" target="_blank" rel="noopener">Official site</a></div>`).join("");
     return;
   }
-  if(tab.startsWith("d/")){
-    $("#chips").innerHTML="";
-    const a=apps.find(x=>"d/"+encodeURIComponent(x.id)===tab);
-    $("#list").innerHTML=a?`<a class="back" href="#home">← Back</a><div class="hero">${icon(a)}<div><h1>${esc(a.name)}</h1><small>${esc(a.category)}</small><small data-r="${esc(a.id)}"></small></div></div><a class="btn big" href="${install(a)}" target="_blank" rel="noopener">Get this app</a><button class="heart" data-id="${esc(a.id)}">${saved.includes(a.id)?"♥ In wishlist":"♡ Add to wishlist"}</button><h2>About this ${a.type}</h2><p>Tap Get this app and choose your phone's official app store. If your phone has no Google Play, choose V-Appstore or your phone brand's store.</p>${rail("Similar",apps.filter(x=>x.category===a.category&&x.id!==a.id))}`:"<p>App not found.</p>";
+  if(tab.startsWith("d/")||tab.startsWith("s/")){
+    $("#chips").innerHTML="";$("#online").hidden=true;
+    const local=tab.startsWith("d/");
+    const a=local?apps.find(x=>"d/"+encodeURIComponent(x.id)===tab)
+                 :extra.find(x=>"s/"+encodeURIComponent(x.name)===tab);
+    if(!a){$("#list").innerHTML="<p>App not found. Please search again.</p>";return}
+    const img=local?icon(a):`<img src="${esc(String(a.icon).replace("512x512","256x256"))}" alt="">`;
+    const mb=a.size?Math.round(a.size/1048576)+" MB":"—";
+    const reviews=a.reviews?(a.reviews>=1000000?(a.reviews/1000000).toFixed(1)+"M":a.reviews>=1000?Math.round(a.reviews/1000)+"K":a.reviews):"—";
+    const installBtn=local
+      ?`<a class="btn big" href="${install(a)}" target="_blank" rel="noopener">Install</a>`
+      :`<button class="btn big installBtn" data-name="${esc(a.name)}" style="width:100%">Install</button>`;
+    const shots=(a.screenshots||[]).length
+      ?`<h2>Screenshots</h2><div class="shots">${a.screenshots.map(u=>`<img src="${esc(u)}" alt="" loading="lazy">`).join("")}</div>`:"";
+    const about=a.description?esc(a.description)
+      :"Tap Install and choose your phone's official app store. If your phone has no Google Play, choose V-Appstore or your phone brand's store. The app will install from that store.";
+    const similar=local?rail("Similar",apps.filter(x=>x.category===a.category&&x.id!==a.id))
+      :rail("More like this",extra.filter(x=>x.name!==a.name).slice(0,12).map(x=>({id:x.name,name:x.name,icon:x.icon})).map(x=>x));
+    $("#list").innerHTML=`<a class="back" href="#home">← Back</a><div class="hero">${img}<div><h1>${esc(a.name)}</h1>${a.developer?`<div class="dev">${esc(a.developer)}</div>`:""}<small>${esc(a.category)}</small></div></div>`
+      +`<div class="stats"><div><b>${a.rating?a.rating+" ★":local?`<span data-r="${esc(a.id)}">★</span>`:"★"}</b><small>${reviews} reviews</small></div><div><b>${mb}</b><small>Size</small></div><div><b>${esc(a.age||"Everyone")}</b><small>Age</small></div><div><b>${a.type==="game"?"Game":"App"}</b><small>${esc(a.category)}</small></div></div>`
+      +installBtn
+      +(local?`<button class="heart" data-id="${esc(a.id)}">${saved.includes(a.id)?"♥ In wishlist":"♡ Add to wishlist"}</button>`:"")
+      +shots
+      +`<h2>About this ${a.type}</h2><p class="about">${about}</p>`
+      +(local?similar:"");
     return;
   }
   const pool=apps.filter(a=>(tab==="home"||(tab==="saved"?saved.includes(a.id):a.type===tab))&&a.name.toLowerCase().includes(q));
@@ -243,7 +273,7 @@ function show(){
     html=rail("Suggested for you",list.filter((a,i)=>i%5===0))+rail("Popular games",list.filter(a=>a.type==="game"))+rail("Popular apps",list.filter(a=>a.type==="app"))+(list.length?"<h2>All</h2>":"");
   }
   if(q&&list.length){const a=list[0];
-    html=`<a class="go hero" href="${link(a)}">${icon(a)}<span><b>${esc(a.name)}</b><small>${esc(a.category)}</small><small data-r="${esc(a.id)}"></small></span></a><a class="btn big" href="${install(a)}" target="_blank" rel="noopener">Get this app</a>`;
+    html=`<a class="go hero" href="${link(a)}">${icon(a)}<span><b>${esc(a.name)}</b><small>${esc(a.category)}</small><small data-r="${esc(a.id)}"></small></span></a><a class="btn big" href="${install(a)}" target="_blank" rel="noopener">Install</a>`;
     html+=list.slice(1).map(rowItem).join("");
   }else html+=list.map(rowItem).join("");
   $("#chips").hidden=!!q;
@@ -268,7 +298,8 @@ soundOn();
 addEventListener("click",soundOn,{once:true});
 s.onclick=soundOn;
 </script>
-<!-- Official store chooser: works on phones with or without Google Play -->
+<!-- Official store chooser: works on phones with or without Google Play.
+     Tap Install -> choose your phone's store -> that store opens -> install there. -->
 <dialog id="stores" aria-label="Choose your app store"></dialog>
 <script>
 (function(){
@@ -282,16 +313,8 @@ s.onclick=soundOn;
     if(ua.indexOf("huawei")>-1||ua.indexOf("honor")>-1) return "AppGallery";
     return "";
   }
-  document.addEventListener("click",function(e){
-    var link=e.target.closest("a");
-    if(!link||box.contains(link)) return;
-    if(link.href.indexOf("https://play.google.com/store/apps/details")!==0) return;
-    var id=new URL(link.href).searchParams.get("id");
-    if(!id) return;
-    e.preventDefault();
+  window.rockyStores=function(id,name,iconUrl){
     var pkg=encodeURIComponent(id);
-    var app=(typeof apps!=="undefined")?apps.find(function(a){return a.id===id}):null;
-    var name=app?app.name:id;
     var stores=[
       ["Google Play","https://play.google.com/store/apps/details?id="+pkg,true],
       ["V-Appstore (vivo)","vivomarket://details?id="+pkg,false],
@@ -307,7 +330,7 @@ s.onclick=soundOn;
       return ar-br;
     });
     var icons={"Google Play":"▶","V-Appstore":"V","Galaxy Store":"G","GetApps":"Mi","OPPO App Market":"O","AppGallery":"A","My phone's app store":"⬇"};
-    box.innerHTML='<div class="apphead"><img src="/api/icon?id='+pkg+'" alt=""><div><h2>'+name.replace(/[<>&"]/g,"")+'</h2><p>Install from your official store</p></div></div>'
+    box.innerHTML='<div class="apphead"><img src="'+(iconUrl||("/api/icon?id="+pkg))+'" alt=""><div><h2>'+String(name).replace(/[<>&"]/g,"")+'</h2><p>Install from your official store</p></div></div>'
       +"<p>Choose your phone's official app store. No Google Play on your phone? Choose V-Appstore or your phone brand's store.</p>"
       +stores.map(function(s){
           var isRec=rec&&s[0].indexOf(rec)===0;
@@ -318,7 +341,35 @@ s.onclick=soundOn;
         }).join("")
       +'<button type="button" onclick="this.closest(\'dialog\').close()">Cancel</button>';
     if(typeof box.showModal==="function") box.showModal();
-    else location.href=link.href;
+    else location.href="https://play.google.com/store/apps/details?id="+pkg;
+  };
+  document.addEventListener("click",function(e){
+    var btn=e.target.closest(".installBtn");
+    if(btn){
+      var name=btn.dataset.name, old=btn.textContent;
+      btn.disabled=true; btn.textContent="Loading...";
+      fetch("/api/resolve?name="+encodeURIComponent(name))
+        .then(function(r){return r.json()})
+        .then(function(d){
+          btn.disabled=false; btn.textContent=old;
+          var found=(typeof extra!=="undefined")?extra.find(function(a){return a.name===name}):null;
+          if(d.id) window.rockyStores(d.id,name,found?found.icon:null);
+          else location.href="https://play.google.com/store/search?c=apps&q="+encodeURIComponent(name);
+        })
+        .catch(function(){
+          btn.disabled=false; btn.textContent=old;
+          location.href="https://play.google.com/store/search?c=apps&q="+encodeURIComponent(name);
+        });
+      return;
+    }
+    var link=e.target.closest("a");
+    if(!link||box.contains(link)) return;
+    if(link.href.indexOf("https://play.google.com/store/apps/details")!==0) return;
+    var id=new URL(link.href).searchParams.get("id");
+    if(!id) return;
+    e.preventDefault();
+    var app=(typeof apps!=="undefined")?apps.find(function(a){return a.id===id}):null;
+    window.rockyStores(id,app?app.name:id,null);
   });
 })();
 </script>

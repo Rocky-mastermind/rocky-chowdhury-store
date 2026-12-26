@@ -75,7 +75,12 @@ const menu = {inline_keyboard:[
   [{text:"📢 Announcement",callback_data:"announce"},{text:"🚫 Ban user",callback_data:"ban"}],
   [{text:"✅ Unban user",callback_data:"unban"},{text:"📋 Ban list",callback_data:"list"}],
   [{text:"➕ Add app note",callback_data:"addapp"},{text:"ℹ️ Help",callback_data:"help"}],
-  [{text:"👥 Users (name dekhe ban)",callback_data:"users"},{text:"✏️ Rename user",callback_data:"rename"}]]};
+  [{text:"👥 Users (name dekhe ban)",callback_data:"users"},{text:"✏️ Rename user",callback_data:"rename"}],
+    [{text:"🔴 App OFF (maintenance)",callback_data:"maint_on"},{text:"🟢 App ON",callback_data:"maint_off"}],
+    [{text:"📊 Stats",callback_data:"stats"},{text:"🎀 Menu",callback_data:"menu"}],
+    [{text:"🔒 Community Lock",callback_data:"community_lock"},{text:"🔓 Community Unlock",callback_data:"community_unlock"}],
+    [{text:"🤖 AI OFF",callback_data:"ai_off"},{text:"🤖 AI ON",callback_data:"ai_on"}],
+    [{text:"📞 Call OFF",callback_data:"call_off"},{text:"📞 Call ON",callback_data:"call_on"}]]};
 module.exports = async (req, res) => {
   try {
     if (req.method === "GET") {
@@ -104,6 +109,27 @@ module.exports = async (req, res) => {
         const id = cb.data.slice(6); if(id && !bans.includes(id)) bans.push(id);
         await mqttPublish("rocky-store/bans", bans.join(","));
         await tg("sendMessage",{chat_id:chatId,text:"🚫 Ban hoyeche ✅ Unban korte /unban "+id,reply_markup:menu});
+        return res.json({ok:true});
+      }
+      if (cb.data === "maint_on" || cb.data === "maint_off") {
+        await mqttPublish("rocky-store/maintenance", cb.data === "maint_on" ? "on" : "off");
+        await tg("sendMessage",{chat_id:chatId,text:cb.data==="maint_on"?"🔴 App OFF kore deoya hoyeche, sobar app e owner inbox dekhabe":"🟢 App ON kore deoya hoyeche, sob cholbe",reply_markup:menu});
+        return res.json({ok:true});
+      }
+      const ctl = {community_lock:["rocky-store/control/community","lock","🔒 Community lock hoyeche"],
+        community_unlock:["rocky-store/control/community","unlock","🔓 Community unlock hoyeche"],
+        ai_off:["rocky-store/control/ai","off","🤖 AI OFF hoyeche"],
+        ai_on:["rocky-store/control/ai","on","🤖 AI ON hoyeche"],
+        call_off:["rocky-store/control/call","off","📞 Call OFF hoyeche"],
+        call_on:["rocky-store/control/call","on","📞 Call ON hoyeche"]};
+      if (ctl[cb.data]) {
+        await mqttPublish(ctl[cb.data][0], ctl[cb.data][1]);
+        await tg("sendMessage",{chat_id:chatId,text:ctl[cb.data][2],reply_markup:menu});
+        return res.json({ok:true});
+      }
+      if (cb.data === "stats") {
+        const us = await mqttFetchUsers();
+        await tg("sendMessage",{chat_id:chatId,text:"📊 Rocky Store Stats\n👥 Users: "+us.length+"\n🚫 Banned: "+bans.length,reply_markup:menu});
         return res.json({ok:true});
       }
       const prompts = {announce:"Announcement likho: /announce <text>",ban:"Ban korte user ID likho: /ban <id>",

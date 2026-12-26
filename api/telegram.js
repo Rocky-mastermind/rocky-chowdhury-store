@@ -1,5 +1,5 @@
 const net = require("net");
-const BOT_TOKEN = "EKHANE_TOMAR_TOKEN_BOSAO";
+const BOT_TOKEN = "9175006875:AAE_SFWePoN6S7IrNu59JrwUuY6vKM6yjEs";
 const ADMIN_UID = "6882953267";
 function mqttPublish(topic, payload) {
   return new Promise((resolve) => {

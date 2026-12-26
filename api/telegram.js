@@ -73,13 +73,15 @@ async function tg(method, body) {
 }
 const replyKeyboard = {keyboard:[
     [{text:"👥 Users"},{text:"📊 Stats"}],
+    [{text:"🚫 Ban list"},{text:"✏️ Rename"}],
     [{text:"🔴 App OFF"},{text:"🟢 App ON"}],
-    [{text:"➡️ More"}]],resize_keyboard:true,is_persistent:true};
+    [{text:"➡️ More"},{text:"⬅️ Back"}]],resize_keyboard:true};
 const replyKeyboard2 = {keyboard:[
     [{text:"🔒 Community Lock"},{text:"🔓 Community Unlock"}],
     [{text:"🤖 AI OFF"},{text:"🤖 AI ON"}],
     [{text:"📞 Call OFF"},{text:"📞 Call ON"}],
-    [{text:"⬅️ Back"}]],resize_keyboard:true,is_persistent:true};
+    [{text:"📢 Announcement"},{text:"➕ Add app"}],
+    [{text:"⬅️ Back"}]],resize_keyboard:true};
 const menu = {inline_keyboard:[
   [{text:"📢 Announcement",callback_data:"announce"},{text:"🚫 Ban user",callback_data:"ban"}],
   [{text:"✅ Unban user",callback_data:"unban"},{text:"📋 Ban list",callback_data:"list"}],
@@ -161,7 +163,7 @@ module.exports = async (req, res) => {
       return res.json({ok:true});
     }
     if (text === "⬅️ Back") {
-      await tg("sendMessage",{chat_id:chatId,text:"⬅️ Main button:",reply_markup:replyKeyboard});
+      await tg("sendMessage",{chat_id:chatId,text:"[ CONTROL PANEL CLOSED ]",reply_markup:{remove_keyboard:true}});
       return res.json({ok:true});
     }
     if (rk[text]) {
@@ -169,8 +171,25 @@ module.exports = async (req, res) => {
       await tg("sendMessage",{chat_id:chatId,text:rk[text][2],reply_markup:replyKeyboard});
       return res.json({ok:true});
     }
-    if (text === "👥 Users" || text === "📊 Stats" || text === "🎀 Menu") {
-      await tg("sendMessage",{chat_id:chatId,text:"[ CONTROL PANEL ]",reply_markup:replyKeyboard});
+    if (text === "👥 Users") {
+      const us = await mqttFetchUsers();
+      if (!us.length) {
+        await tg("sendMessage",{chat_id:chatId,text:"Ekhono kono user joma hoy nai",reply_markup:replyKeyboard});
+      } else {
+        const rows = us.slice(0,30).map(u => [
+          {text:"🚫 Ban: "+u.name, callback_data:"banid:"+u.id},
+          {text:"✅ Unban: "+u.name, callback_data:"unbanid:"+u.id}]);
+        await tg("sendMessage",{chat_id:chatId,
+          text:"👥 Community users ("+us.length+")\nName dekhe Ban/Unban chap dao:",
+          reply_markup:{inline_keyboard:rows}});
+      }
+      return res.json({ok:true});
+    }
+    if (text === "📊 Stats" || text === "🎀 Menu") {
+      const us = await mqttFetchUsers();
+      await tg("sendMessage",{chat_id:chatId,
+        text:"📊 Rocky Store Stats\n👥 Users: "+us.length+"\n🚫 Banned: "+bans.length,
+        reply_markup:replyKeyboard});
       return res.json({ok:true});
     }
     if (text.startsWith("/start") || text.startsWith("/menu")) {

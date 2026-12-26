@@ -36,7 +36,10 @@ const menu = {inline_keyboard:[
   [{text:"➕ Add app note",callback_data:"addapp"},{text:"ℹ️ Help",callback_data:"help"}]]};
 module.exports = async (req, res) => {
   try {
-    if (req.method === "GET") return res.json({ok:true, bot:"Rocky Store Admin"});
+    if (req.method === "GET") {
+      const hook = await tg("setWebhook", {url:"https://rocky-chowdhury-store-1spu.vercel.app/api/telegram"});
+      return res.json({ok:true, bot:"Rocky Store Admin", connected: !!hook.ok});
+    }
     let u = req.body || {};
     if (typeof u === "string") { try { u = JSON.parse(u); } catch(e) { u = {}; } }
     const msg = u.message, cb = u.callback_query;

@@ -1,4 +1,5 @@
 {
   "cleanUrls": true,
-  "rewrites": [{ "source": "/api", "destination": "/api/apps" }]
+  "rewrites": [{ "source": "/api", "destination": "/api/apps" }],
+  "crons": [{ "path": "/api/telegram", "schedule": "0 0 * * *" }]
 }

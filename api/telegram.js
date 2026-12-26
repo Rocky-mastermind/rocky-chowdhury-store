@@ -71,6 +71,13 @@ async function tg(method, body) {
     return await r.json();
   } catch(e) { return {ok:false}; }
 }
+const replyKeyboard = {keyboard:[
+    [{text:"👥 Users"},{text:"📊 Stats"}],
+    [{text:"🔴 App OFF"},{text:"🟢 App ON"}],
+    [{text:"🔒 Community Lock"},{text:"🔓 Community Unlock"}],
+    [{text:"🤖 AI OFF"},{text:"🤖 AI ON"}],
+    [{text:"📞 Call OFF"},{text:"📞 Call ON"}],
+    [{text:"🎀 Menu"}]],resize_keyboard:true,is_persistent:true};
 const menu = {inline_keyboard:[
   [{text:"📢 Announcement",callback_data:"announce"},{text:"🚫 Ban user",callback_data:"ban"}],
   [{text:"✅ Unban user",callback_data:"unban"},{text:"📋 Ban list",callback_data:"list"}],
@@ -139,8 +146,26 @@ module.exports = async (req, res) => {
       return res.json({ok:true});
     }
     const text = (msg&&msg.text)||"";
+    const rk = {"🔴 App OFF":["rocky-store/maintenance","on","🔴 App OFF hoyeche"],
+      "🟢 App ON":["rocky-store/maintenance","off","🟢 App ON hoyeche"],
+      "🔒 Community Lock":["rocky-store/control/community","lock","🔒 Community lock"],
+      "🔓 Community Unlock":["rocky-store/control/community","unlock","🔓 Community unlock"],
+      "🤖 AI OFF":["rocky-store/control/ai","off","🤖 AI OFF"],
+      "🤖 AI ON":["rocky-store/control/ai","on","🤖 AI ON"],
+      "📞 Call OFF":["rocky-store/control/call","off","📞 Call OFF"],
+      "📞 Call ON":["rocky-store/control/call","on","📞 Call ON"]};
+    if (rk[text]) {
+      await mqttPublish(rk[text][0], rk[text][1]);
+      await tg("sendMessage",{chat_id:chatId,text:rk[text][2],reply_markup:replyKeyboard});
+      return res.json({ok:true});
+    }
+    if (text === "👥 Users" || text === "📊 Stats" || text === "🎀 Menu") {
+      await tg("sendMessage",{chat_id:chatId,text:"🎀 Rocky Store Full Control:",reply_markup:menu});
+      return res.json({ok:true});
+    }
     if (text.startsWith("/start") || text.startsWith("/menu")) {
-      await tg("sendMessage",{chat_id:chatId,text:"🎀 Rocky Store Admin Bot 💋\nButton chap dao:",reply_markup:menu});
+      await tg("sendMessage",{chat_id:chatId,text:"🎀 Rocky Store Admin Bot 💋\nNiche text lekhar jaygay button setup kore dilam:",reply_markup:replyKeyboard});
+      await tg("sendMessage",{chat_id:chatId,text:"Full control menu:",reply_markup:menu});
     } else if (text.startsWith("/announce ")) {
       await mqttPublish("rocky-store/announce", text.slice(10));
       await tg("sendMessage",{chat_id:chatId,text:"📢 Announcement pathano hoyeche ✅",reply_markup:menu});

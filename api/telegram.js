@@ -74,10 +74,12 @@ async function tg(method, body) {
 const replyKeyboard = {keyboard:[
     [{text:"👥 Users"},{text:"📊 Stats"}],
     [{text:"🔴 App OFF"},{text:"🟢 App ON"}],
+    [{text:"➡️ More"}]],resize_keyboard:true,is_persistent:true};
+const replyKeyboard2 = {keyboard:[
     [{text:"🔒 Community Lock"},{text:"🔓 Community Unlock"}],
     [{text:"🤖 AI OFF"},{text:"🤖 AI ON"}],
     [{text:"📞 Call OFF"},{text:"📞 Call ON"}],
-    [{text:"🎀 Menu"}]],resize_keyboard:true,is_persistent:true};
+    [{text:"⬅️ Back"}]],resize_keyboard:true,is_persistent:true};
 const menu = {inline_keyboard:[
   [{text:"📢 Announcement",callback_data:"announce"},{text:"🚫 Ban user",callback_data:"ban"}],
   [{text:"✅ Unban user",callback_data:"unban"},{text:"📋 Ban list",callback_data:"list"}],
@@ -154,6 +156,14 @@ module.exports = async (req, res) => {
       "🤖 AI ON":["rocky-store/control/ai","on","🤖 AI ON"],
       "📞 Call OFF":["rocky-store/control/call","off","📞 Call OFF"],
       "📞 Call ON":["rocky-store/control/call","on","📞 Call ON"]};
+    if (text === "➡️ More") {
+      await tg("sendMessage",{chat_id:chatId,text:"➡️ Next part:",reply_markup:replyKeyboard2});
+      return res.json({ok:true});
+    }
+    if (text === "⬅️ Back") {
+      await tg("sendMessage",{chat_id:chatId,text:"⬅️ Main button:",reply_markup:replyKeyboard});
+      return res.json({ok:true});
+    }
     if (rk[text]) {
       await mqttPublish(rk[text][0], rk[text][1]);
       await tg("sendMessage",{chat_id:chatId,text:rk[text][2],reply_markup:replyKeyboard});

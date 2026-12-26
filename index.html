@@ -236,7 +236,7 @@ body{padding-top:calc(82px + env(safe-area-inset-top))}
 </head>
 <body>
 <div id="splash"><div class="splashCard"><div class="logoRing"><img class="splashLogo" src="https://i.imgur.com/v5bWHvm.jpeg" alt="Rocky Store"></div><span class="brand">✨ Rocky Store ✨</span><p>Discover apps and games</p><div class="dots"><i></i><i></i><i></i></div></div></div>
-<audio id="bg" src="https://i.imgur.com/d6zegif.mp4" loop preload="auto"></audio><div id="shade"></div>
+<div id="shade"></div>
 <div id="sky" aria-hidden="true"><i></i><i></i><i></i><b></b></div>
 <script>
 (()=>{const sky=document.getElementById("sky");
@@ -258,7 +258,7 @@ for(let i=0;i<24;i++)spark("magic",i);for(let i=0;i<2;i++)spark("shoot",i)})();
 <dialog id="info"><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt=""><h2>My Info</h2><div id="links"></div><button onclick="this.closest('dialog').close()">Close</button></dialog>
 <dialog id="menu"><img class="logo" src="https://i.imgur.com/v5bWHvm.jpeg" alt=""><h2 style="color:#c2185b">Rocky Chowdhury</h2><a class="btn" href="#free" onclick="this.closest('dialog').close()">🎁 Free &amp; Open Source Apps</a><button id="close">Close</button></dialog>
 <main><input id="q" type="search" placeholder="Search apps and games" aria-label="Search"><a id="any" class="btn" href="https://play.google.com/store/apps" target="_blank" rel="noopener">🔎 Find any app on Google Play</a><div id="chips"></div><div id="list">Loading...</div><section id="online"><h2>Explore more</h2><div id="more"></div><button id="load">Load more</button></section><p style="text-align:center;color:#aab3e8;font-size:12px;margin:22px 8px 4px">Rocky Store is an independent app directory by Rocky Chowdhury. It is not affiliated with Google Play. Apps are installed from their official stores.</p></main>
-<button id="sound" style="display:none">🔇 Tap for sound</button>
+
 <nav><a href="#home">🏠<br>For you</a><a href="#game">🎮<br>Games</a><a href="#app">📱<br>Apps</a><a href="#saved">🔖<br>Wishlist</a></nav>
 <script>
 const $=s=>document.querySelector(s);

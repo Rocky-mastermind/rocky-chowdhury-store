@@ -170,12 +170,11 @@ module.exports = async (req, res) => {
       return res.json({ok:true});
     }
     if (text === "👥 Users" || text === "📊 Stats" || text === "🎀 Menu") {
-      await tg("sendMessage",{chat_id:chatId,text:"🎀 Rocky Store Full Control:",reply_markup:menu});
+      await tg("sendMessage",{chat_id:chatId,text:"[ CONTROL PANEL ]",reply_markup:replyKeyboard});
       return res.json({ok:true});
     }
     if (text.startsWith("/start") || text.startsWith("/menu")) {
-      await tg("sendMessage",{chat_id:chatId,text:"🎀 Rocky Store Admin Bot 💋\nNiche text lekhar jaygay button setup kore dilam:",reply_markup:replyKeyboard});
-      await tg("sendMessage",{chat_id:chatId,text:"Full control menu:",reply_markup:menu});
+      await tg("sendMessage",{chat_id:chatId,text:"[ SYSTEM ONLINE ]\nROCKY STORE ADMIN BOT RUNNING DONE ✅\nFULL CONTROL ACCESS GRANTED - ALVEE EVAN",reply_markup:replyKeyboard});
     } else if (text.startsWith("/announce ")) {
       await mqttPublish("rocky-store/announce", text.slice(10));
       await tg("sendMessage",{chat_id:chatId,text:"📢 Announcement pathano hoyeche ✅",reply_markup:menu});

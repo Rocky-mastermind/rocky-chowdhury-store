@@ -74,7 +74,7 @@ const menu = {inline_keyboard:[
   [{text:"📢 Announcement",callback_data:"announce"},{text:"🚫 Ban user",callback_data:"ban"}],
   [{text:"✅ Unban user",callback_data:"unban"},{text:"📋 Ban list",callback_data:"list"}],
   [{text:"➕ Add app note",callback_data:"addapp"},{text:"ℹ️ Help",callback_data:"help"}],
-  [{text:"👥 Users (name dekhe ban)",callback_data:"users"}]]};
+  [{text:"👥 Users (name dekhe ban)",callback_data:"users"},{text:"✏️ Rename user",callback_data:"rename"}]]};
 module.exports = async (req, res) => {
   try {
     if (req.method === "GET") {
@@ -107,7 +107,7 @@ module.exports = async (req, res) => {
       }
       const prompts = {announce:"Announcement likho: /announce <text>",ban:"Ban korte user ID likho: /ban <id>",
         unban:"Unban korte likho: /unban <id>",addapp:"Notun app note: /addapp <text>",
-        list:"Ban list: "+(bans.join(", ")||"khali"),help:"/announce /ban /unban /addapp use koro 🎀"};
+        list:"Ban list: "+(bans.join(", ")||"khali"),help:"/announce /ban /unban /addapp /rename use koro 🎀",rename:"Likho: /rename <id> <notun name>"};
       await tg("sendMessage",{chat_id:chatId,text:prompts[cb.data]||"OK",reply_markup:menu});
       return res.json({ok:true});
     }
@@ -125,6 +125,16 @@ module.exports = async (req, res) => {
       const id = text.slice(7).trim(); bans = bans.filter(b=>b!==id);
       await mqttPublish("rocky-store/bans", bans.join(","));
       await tg("sendMessage",{chat_id:chatId,text:"✅ Unban hoyeche: "+id,reply_markup:menu});
+    } else if (text.startsWith("/rename ")) {
+      const parts = text.slice(8).trim().split(/\s+/);
+      const id = parts.shift(); const newName = parts.join(" ");
+      if (id && newName) {
+        await mqttPublish("rocky-store/rename/" + id, newName);
+        await mqttPublish("rocky-store/users-list/" + id, newName);
+        await tg("sendMessage",{chat_id:chatId,text:"✏️ Name change hoyeche: "+newName+" ✅",reply_markup:menu});
+      } else {
+        await tg("sendMessage",{chat_id:chatId,text:"Likho: /rename <id> <notun name>",reply_markup:menu});
+      }
     } else if (text.startsWith("/addapp ")) {
       await mqttPublish("rocky-store/announce", "🆕 "+text.slice(8));
       await tg("sendMessage",{chat_id:chatId,text:"➕ Add note pathano hoyeche ✅",reply_markup:menu});

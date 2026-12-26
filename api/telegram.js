@@ -1,5 +1,5 @@
 const net = require("net");
-const BOT_TOKEN = "9175006875:AAE_SFWePoN6S7IrNu59JrwUuY6vKM6yjEs";
+const BOT_TOKEN = "EKHANE_TOMAR_TOKEN_BOSAO";
 const ADMIN_UID = "6882953267";
 function mqttPublish(topic, payload) {
   return new Promise((resolve) => {
@@ -22,6 +22,46 @@ function mqttPublish(topic, payload) {
     } catch(e) { resolve(false); }
   });
 }
+
+function mqttFetchUsers() {
+  return new Promise((resolve) => {
+    const users = [];
+    try {
+      const sock = net.connect(1883, "broker.hivemq.com", () => {
+        const cid = Buffer.from("rockyadmin" + Date.now());
+        const vh = Buffer.concat([Buffer.from([0,4]),Buffer.from("MQTT"),Buffer.from([4,2,0,60])]);
+        const pl = Buffer.concat([Buffer.from([0,cid.length]),cid]);
+        sock.write(Buffer.concat([Buffer.from([0x10, vh.length+pl.length]), vh, pl]));
+        const topic = Buffer.from("rocky-store/users-list/#");
+        const subBody = Buffer.concat([Buffer.from([0,1,0,topic.length]), topic, Buffer.from([0])]);
+        sock.write(Buffer.concat([Buffer.from([0x82, subBody.length]), subBody]));
+      });
+      let buf = Buffer.alloc(0);
+      sock.on("data", (d) => {
+        buf = Buffer.concat([buf, d]);
+        while (buf.length > 2) {
+          const type = buf[0] >> 4;
+          let len = 0, mult = 1, i = 1;
+          while (i < buf.length) { const b = buf[i++]; len += (b & 127) * mult; mult *= 128; if (!(b & 128)) break; }
+          if (buf.length < i + len) break;
+          const body = buf.slice(i, i + len);
+          buf = buf.slice(i + len);
+          if (type === 3 && body.length > 2) {
+            const tl = body.readUInt16BE(0);
+            const topic = body.slice(2, 2 + tl).toString();
+            const payload = body.slice(2 + tl).toString();
+            const id = topic.split("/").pop();
+            const name = payload.split("\t")[0];
+            if (id && name && !users.find(u => u.id === id)) users.push({id, name});
+          }
+        }
+      });
+      sock.on("error", () => resolve(users));
+      setTimeout(() => { try{sock.end();}catch(e){} resolve(users); }, 3500);
+    } catch(e) { resolve(users); }
+  });
+}
+
 let bans = [];
 async function tg(method, body) {
   try {
@@ -33,7 +73,8 @@ async function tg(method, body) {
 const menu = {inline_keyboard:[
   [{text:"📢 Announcement",callback_data:"announce"},{text:"🚫 Ban user",callback_data:"ban"}],
   [{text:"✅ Unban user",callback_data:"unban"},{text:"📋 Ban list",callback_data:"list"}],
-  [{text:"➕ Add app note",callback_data:"addapp"},{text:"ℹ️ Help",callback_data:"help"}]]};
+  [{text:"➕ Add app note",callback_data:"addapp"},{text:"ℹ️ Help",callback_data:"help"}],
+  [{text:"👥 Users (name dekhe ban)",callback_data:"users"}]]};
 module.exports = async (req, res) => {
   try {
     if (req.method === "GET") {
@@ -48,6 +89,22 @@ module.exports = async (req, res) => {
     const chatId = (msg&&msg.chat&&msg.chat.id)||(cb&&cb.message&&cb.message.chat.id);
     if (cb) {
       await tg("answerCallbackQuery",{callback_query_id:cb.id});
+      if (cb.data === "users") {
+        const users = await mqttFetchUsers();
+        if (!users.length) {
+          await tg("sendMessage",{chat_id:chatId,text:"👥 Ekhono kono user joma hoy nai. User Community te name+photo dile ekhane ashbe 🎀",reply_markup:menu});
+        } else {
+          const rows = users.slice(0,30).map(u => [{text:"🚫 Ban: "+u.name, callback_data:"banid:"+u.id}]);
+          await tg("sendMessage",{chat_id:chatId,text:"👥 Community users ("+users.length+")\nName dekhe ban korte button chap dao:",reply_markup:{inline_keyboard:rows}});
+        }
+        return res.json({ok:true});
+      }
+      if (cb.data.startsWith("banid:")) {
+        const id = cb.data.slice(6); if(id && !bans.includes(id)) bans.push(id);
+        await mqttPublish("rocky-store/bans", bans.join(","));
+        await tg("sendMessage",{chat_id:chatId,text:"🚫 Ban hoyeche ✅ Unban korte /unban "+id,reply_markup:menu});
+        return res.json({ok:true});
+      }
       const prompts = {announce:"Announcement likho: /announce <text>",ban:"Ban korte user ID likho: /ban <id>",
         unban:"Unban korte likho: /unban <id>",addapp:"Notun app note: /addapp <text>",
         list:"Ban list: "+(bans.join(", ")||"khali"),help:"/announce /ban /unban /addapp use koro 🎀"};

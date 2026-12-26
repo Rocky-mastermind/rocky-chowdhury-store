@@ -14,8 +14,9 @@ function mqttPublish(topic, payload) {
         let len = pubBody.length, lenBytes = [];
         do { let b = len % 128; len = Math.floor(len/128); if (len>0) b|=128; lenBytes.push(b);} while(len>0);
         const pub = Buffer.concat([Buffer.from([0x31, ...lenBytes]), pubBody]);
-        sock.write(connect); sock.write(pub);
-        setTimeout(()=>{ try{sock.end();}catch(e){} resolve(true); }, 800);
+        sock.write(connect);
+        sock.once("data", () => { sock.write(pub);
+          setTimeout(()=>{ try{sock.end();}catch(e){} resolve(true); }, 800); });
       });
       sock.on("error", ()=>resolve(false));
       setTimeout(()=>resolve(false), 4000);
